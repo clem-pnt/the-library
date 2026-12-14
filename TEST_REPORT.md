@@ -1,58 +1,43 @@
-# Recette de La Part du silence
+# Recette de La Part du silence 1.1.0
 
-14 décembre 2026 UTC. Projet Godot 4.8 stable officiel `6b1d9928d`. Debian 13 x86-64, quota de quatre cœurs, 32 Gio de RAM, Mesa 25.0.7 llvmpipe LLVM 19, Xvfb 24 bits. Windows x64 via Wine 10. Les sources de jeu de la distribution correspondent au commit `e8ef2b8`.
+14 décembre 2026. Godot 4.8 stable officiel `6b1d9928d`, Debian 13 x86-64, quatre cœurs de quota, 32 Gio, Mesa 25.0.7 llvmpipe LLVM 19, Xvfb 24 bits, Wine 10. Les sources de jeu partent de `f7194c3` sur `niveau-continu-et-enigmes`. Les fichiers de données et le script de l’IA sont inchangés.
 
-## Systèmes et progression
+## Résultat
 
-`tests/check.sh` exécute la suite et les parcours en mode sans affichage. Chaque commande a un délai maximal, un contrôle du code de sortie et une vérification des marqueurs de réussite. Les deux exports ont été refaits après correction de la sensibilité de la souris. L’import et l’export n’ont signalé ni erreur ni avertissement.
+Chaque case réunit la suite de 57 assertions et les deux fins, avec un lien par journal. Les douze exécutions ont passé les contrôles fonctionnels. **La vérification stricte des journaux reste en échec sous Wine avec affichage**. Un avertissement concerne la luminosité SDR de l’écran virtuel. Voir les [limites](KNOWN_ISSUES.md).
 
-| Exécution | Assertions système | Traversées intégrales |
-| --- | --- | --- |
-| Projet | [37/37](proofs/source-suite.txt) | [2/2](proofs/source-bot.txt) |
-| Export Linux | [37/37](proofs/linux-suite.txt) | [2/2](proofs/linux-bot.txt) |
-| Export Windows sous Wine | [37/37](proofs/wine-suite.txt) | [2/2](proofs/wine-bot.txt) |
+| Cible | Compatibilité avec affichage | Forward+ avec affichage | Basse sans affichage | Haute sans affichage |
+| --- | --- | --- | --- | --- |
+| Projet | [57/57](proofs/v11/tests/source-gl_compatibility-screen-suite.txt) · [2/2](proofs/v11/tests/source-gl_compatibility-screen-bot.txt) | [57/57](proofs/v11/tests/source-forward_plus-screen-suite.txt) · [2/2](proofs/v11/tests/source-forward_plus-screen-bot.txt) | [57/57](proofs/v11/tests/source-gl_compatibility-headless-suite.txt) · [2/2](proofs/v11/tests/source-gl_compatibility-headless-bot.txt) | [57/57](proofs/v11/tests/source-forward_plus-headless-suite.txt) · [2/2](proofs/v11/tests/source-forward_plus-headless-bot.txt) |
+| Linux x86-64 | [57/57](proofs/v11/tests/linux-gl_compatibility-screen-suite.txt) · [2/2](proofs/v11/tests/linux-gl_compatibility-screen-bot.txt) | [57/57](proofs/v11/tests/linux-forward_plus-screen-suite.txt) · [2/2](proofs/v11/tests/linux-forward_plus-screen-bot.txt) | [57/57](proofs/v11/tests/linux-gl_compatibility-headless-suite.txt) · [2/2](proofs/v11/tests/linux-gl_compatibility-headless-bot.txt) | [57/57](proofs/v11/tests/linux-forward_plus-headless-suite.txt) · [2/2](proofs/v11/tests/linux-forward_plus-headless-bot.txt) |
+| Windows x64 sous Wine | [57/57](proofs/v11/tests/wine-gl_compatibility-screen-suite.txt) · [2/2](proofs/v11/tests/wine-gl_compatibility-screen-bot.txt) | [57/57](proofs/v11/tests/wine-forward_plus-screen-suite.txt) · [2/2](proofs/v11/tests/wine-forward_plus-screen-bot.txt) | [57/57](proofs/v11/tests/wine-gl_compatibility-headless-suite.txt) · [2/2](proofs/v11/tests/wine-gl_compatibility-headless-bot.txt) | [57/57](proofs/v11/tests/wine-forward_plus-headless-suite.txt) · [2/2](proofs/v11/tests/wine-forward_plus-headless-bot.txt) |
 
-Il s’agit des mêmes 37 vérifications répétées sur trois cibles. Elles portent sur la persistance des préférences, la validation des sauvegardes, les doublons, les fiches obligatoires, les réponses invalides et valides, le rétablissement du pupitre, l’accès aux postes, les murs, l’occultation, le bruit, la poursuite, la recherche, la patrouille, la capture, les menus, la réaffectation et les événements de boutons de manette. Aucun cas désactivé dans ces suites.
+Les essais graphiques de `tests/check.sh` utilisent une fenêtre de 480 × 270 et une horloge fixe pour reproduire les entrées. Les journaux identifient le moteur réellement actif. OpenGL ES via EGL sur Linux et OpenGL sous Wine servent au parcours Compatibilité. Forward+ utilise Vulkan dans les deux cas. En mode sans affichage, Godot utilise le pilote factice. Ces essais vérifient la logique avec les deux méthodes demandées. Les mesures de performance sont séparées.
 
-Le bot choisit les voies par A*, pilote le contrôleur à chaque pas et vérifie que la position reste navigable. Il vise les postes, active les interactions, range les pièces, saisit les réponses de référence, choisit chaque fin et vérifie le retour au titre après les crédits. Il n’écrit ni la position du joueur, ni son inventaire, ni l’état des verrous. Le Blanc reste actif, sans assistance. Chaque double parcours représente **4 281 pas physiques, 235 mètres et quatre captures**. Le second acte a ainsi testé la reprise après la première fiche puis après la seconde. Les trois cotes ont été validées pour chacune des deux fins. Aucune sortie du sol, attente bloquante ou fermeture inattendue observée. Le bot connaît les réponses et ne mesure pas la difficulté ni le temps de lecture.
+Le bot franchit les portes, revient sur ses pas et atteint les deux écrans de crédits. Chaque double traversée représente 6 653 pas physiques, 355 m et quatre captures. Les trois cotes, les contrôles de collision et les 57 assertions sont conservés. Le collecteur de textes du bot lit aussi l’inscription associée aux surfaces texturées. La lecture des pixels est vérifiée séparément sur les planches. La [recette des entrées](proofs/v11/tests/input.txt) passe. Le [test de redémarrage](proofs/v11/restart.txt) vérifie la séquence haute, basse, haute à partir des préférences écrites par le menu.
 
-[La recette d’entrée](proofs/input.txt) injecte des événements dans Godot avec `Input.parse_input_event`. Elle passe par le calibrage et le titre, avance, vérifie le blocage sur une colonne puis le contournement, tourne la caméra de 90°, prend une fiche et la relit, éteint la lampe, teste la position accroupie, la pause, la sauvegarde et le chargement. Les premiers essais ont permis de repérer une dépendance entre la rotation et l’échelle de la fenêtre. La caméra utilise désormais `screen_relative`.
+## Budget de rendu
 
-## Rendu et performances
+Outil `--bench`, projet à 960 × 540, torche et menace actives. Dix trames de mise en route et quarante intervalles au temps mural par salle. Le seuil vaut 80 % du dernier relevé de la branche de départ. Le plus faible débit observé en qualité basse est de 9,43 i/s. Les trois seuils sont dépassés.
 
-`tests/render.sh` lance les deux parcours avec le rendu OpenGL actif, en 768 × 432, horloge fixe de 10 images par seconde et pilote audio de test. L’horloge fixe permet de reproduire les commandes sans dépendre de la vitesse de rendu. Voir [Linux](proofs/graphics-linux.txt) et [Windows via Wine](proofs/graphics-wine.txt). Les diagnostics Xvfb et Wine sont détaillés dans [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Les sorties de Wine conservent les messages de la couche de compatibilité.
-
-Mesures sur l’export Linux à 1 920 × 1 080, sans limitation à une cadence fixe, avant la dernière correction d’entrée qui ne modifie pas le circuit de rendu. Pour chaque salle, la caméra parcourt l’allée en balayant les côtés, torche et menace actives. Dix trames de mise en route, puis 40 intervalles chronométrés au temps mural. Le coût de chargement initial est exclu. [Relevé brut](proofs/benchmark.txt).
-
-| Salle | Images/s | Médiane | 95e centile | Appels de dessin en fin de passage |
+| Salle | Référence | Seuil | [Basse](proofs/v11/basse.txt) | [Haute](proofs/v11/haute.txt) |
 | --- | ---: | ---: | ---: | ---: |
-| Prêts | 4,26 | 229,94 ms | 288,26 ms | 382 |
-| Dépôt | 4,89 | 197,84 ms | 259,25 ms | 409 |
-| Réserve | 4,48 | 218,40 ms | 284,98 ms | 462 |
+| Prêts | 6,51 | 5,208 | 10,82 | 2,21 |
+| Dépôt des eaux | 6,54 | 5,232 | 9,43 | 2,12 |
+| Réserve des voix | 6,28 | 5,024 | 10,03 | 1,89 |
 
-La cible de 60 images/s est hors de portée de ce rendu logiciel. Le test ne mesure pas les performances sur une carte graphique de milieu de gamme. Les principaux arbitrages sont l’occultation des travées, les niveaux de détail, les atlas partagés, le rebond précalculé, la limitation des ombres dynamiques à la lampe et la construction d’une seule salle à la fois.
+Débits en images par seconde sur processeur. Pas de périphérique graphique physique disponible pour mesurer le 1080p. En revue Movie Maker, SDFGI demandait environ 902 ms par image côté rendu contre 526 ms pour le premier essai VoxelGI. Ce sont deux captures de travail distinctes du banc final.
 
-## Revue audiovisuelle
+## Revues de l’image et du son
 
-- [Tranche verticale](proofs/prets.jpg). Une première capture de 12 secondes a révélé le texte miroir des plaques et une surexposition des fiches. Le second passage de 14,3 secondes confirme la correction des faces arrière, de la brillance du papier et du contraste des allées. L’arrêt des lecteurs audio et l’attente de vidage des flux ont résolu les fuites signalées à la fermeture.
-- [Interface](proofs/ui.jpg). Revue des 18 vues, dont les six fiches, le réglage de la luminosité, les menus, les deux épilogues et les crédits.
-- [Trois salles](proofs/montage.jpg). Prévisualisation Movie Maker à 4 images/s, correction de la distance de la poursuite, puis montage à 24 images/s. La prise finale intègre l’éclairage indirect du sol et la brume locale. Le film met en scène ses déplacements et ses cartons en temps réel simulé dans Godot. Il ne sert pas de preuve de traversée autonome.
-- [Fichier final et mesures audio](proofs/media.txt). Le MP4 est décodable en entier, avec 1 680 images à 1 280 × 720 et deux flux de 70,000 secondes. La première version à 24 i/s atteignait –25,6 LUFS. Après relèvement de 3 dB, le mix donne –22,6 LUFS intégrés et –3,2 dBFS en crête vraie. Les niveaux mesurés montent pour l’annonce entre 29 et 34 s et la poursuite entre 61 et 65 s. Les canaux sont distincts et les quinze plans contiennent du signal, sans échantillon écrêté. Vérification avec `tests/media.sh`. Le jugement à l’écoute sur une sortie physique reste ouvert.
-- Les deux exécutions graphiques sur les derniers exports se terminent avec le code 0 et les marqueurs des deux fins. Le message WinRT sous Wine ne bloque pas la traversée. Aucun plantage, blocage ou erreur de script observé sur ces scénarios.
+Les [planches par jalon](proofs/v11/README.md) couvrent les trois salles et les deux seuils. Les 37 inscriptions ont été relues à deux mètres à partir de captures 1080p dans les deux qualités. Après correction de l’émission excessive et des plaques masquées, je n’ai relevé ni mot tronqué ni texte en miroir sur ces vues. Aucun vantail dans le passage ni changement de façade à dix mètres observé sur les plans finaux. La revue par échantillonnage ne couvre pas tous les angles de caméra.
 
-Les tests ne couvrent pas Windows natif, le rendu sur GPU dédié, un périphérique physique de jeu, l’écoute sur casque ou un premier parcours par une personne extérieure.
+Le [film](proofs/v11/montage.jpg) a été rendu avec Movie Maker en Forward+ à 1 280 × 720, 12 images/s, pendant 70 s. Le [passage de porte](proofs/v11/seuil.jpg) se situe entre 34 et 39 s. Décodage H.264 et AAC intégral, analyse par plan et mesure EBU R128 après encodage, **−16,2 LUFS intégrés et −1,6 dBTP**. [Mesures](proofs/v11/media.txt). Pas d’écoute au casque.
 
-## Branche niveau-continu-et-enigmes (14 décembre 2026)
+## Distribution
 
-Mêmes outils (Godot 4.8 stable `6b1d9928d`), sur les sources uniquement. Les exports n’ont pas été refaits sur cette branche.
-
-| Exécution | Résultat |
-| --- | --- |
-| Suite de systèmes | [57/57](proofs/source-suite.txt) (37 d’origine + 20 nouvelles) |
-| Traversées sans affichage | [2/2](proofs/source-bot.txt), 6 653 pas physiques, 355 m, 4 captures, dont un aller-retour par la porte |
-| Traversées avec rendu OpenGL (llvmpipe, Xvfb, 768 × 432) | [2/2](proofs/graphics-source.txt) |
-| Recette d’entrée | [PASS](proofs/input.txt) |
-
-Nouvelles vérifications : porte fermée avant la cote ; ancienne cote refusée et Blanc envoyé au pupitre ; porte ouverte après la cote dans les deux salles ; le Blanc ne franchit pas la porte ; passage dans la salle suivante et son propre Blanc ; retour dans une salle résolue ; sauvegarde de la salle la plus avancée ; présence dans le décor de chaque indice nécessaire (plaques, caisses, bobines) ; les huit bobines totalisent neuf voix.
-
-Mesure llvmpipe à 960 × 540 (outil `--bench` d’origine), avant → après : Prêts 6,84 → 6,51 i/s, Dépôt 6,96 → 6,54, Réserve 6,46 → 6,28. Revue des indices dans le décor : `tests/review_shots.gd` (plaques lisibles, étiquettes des caisses déplacées au-dessus des fiches collées, étiquettes des bobines déplacées sur la façade des machines).
+- Les [contrôles des archives](proofs/v11/packages.txt) comparent les exécutables Linux et Windows aux exports testés. Les deux fichiers PE portent le nom et la version du jeu, avec des icônes de 16 à 256 pixels.
+- [NSIS](proofs/v11/installer.txt) a installé les fichiers sous le compte de test, créé les raccourcis du bureau et du menu Démarrer, puis retiré le tout en mode silencieux.
+- [AppImage](proofs/v11/appimage.txt) a passé l’extraction, la comparaison de l’exécutable, la vérification des icônes et de l’entrée de bureau, puis la suite et les deux parcours via `--appimage-extract-and-run`.
+- macOS a fait l’objet d’un contrôle structurel du ZIP, du plist, de l’icône, du droit d’exécution, des tranches arm64 et x86-64 et des 223 entrées du PCK Godot, tailles et empreintes internes comprises. Aucune exécution sur Mac.
+- Le [manifeste SHA-256](proofs/v11/SHA256SUMS.txt) couvre les cinq distributions et le film. Les sept fichiers joints, manifeste compris, ont été comparés aux empreintes retournées par GitHub.
