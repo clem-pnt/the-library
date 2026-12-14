@@ -20,6 +20,16 @@ Jeu solo d’horreur en vue subjective, entièrement en français. Trois salles,
 
 [Notes et sources de la version](https://github.com/clem-pnt/the-library/releases/tag/v1.1.0) · [Sommes SHA-256](https://github.com/clem-pnt/the-library/releases/download/v1.1.0/SHA256SUMS.txt) · [Comparaison des images](proofs/v11/README.md)
 
+### Autres paquets (.deb, .rpm, .msi)
+
+| Format | Fichier | Installation |
+| --- | --- | --- |
+| Debian, Ubuntu, Mint | `la-part-du-silence_1.1.0_amd64.deb` | `sudo apt install ./la-part-du-silence_1.1.0_amd64.deb`, puis lancer « La Part du silence » ou `la-part-du-silence` |
+| Fedora, openSUSE | `la-part-du-silence-1.1.0-1.x86_64.rpm` | `sudo dnf install ./la-part-du-silence-1.1.0-1.x86_64.rpm` |
+| Windows (MSI, déploiement géré) | `La-Part-du-silence-1.1.0-Windows-x64.msi` | double-clic, ou `msiexec /i La-Part-du-silence-1.1.0-Windows-x64.msi /qn` |
+
+Ces paquets réemballent les exécutables déjà vérifiés de la version 1.1.0 (mêmes empreintes que le `.tar.gz` et le `.zip`). Reconstruction : `tools/distro.sh <archive Linux .tar.gz> <archive Windows .zip> <dossier de sortie>`.
+
 ## Installation
 
 **Windows** — Lancez l’installateur pour créer les raccourcis du bureau et du menu Démarrer. La désinstallation se fait depuis Applications installées. Pour le ZIP portable, extrayez le dossier et lancez `Sorne.exe` en laissant `Sorne.pck` à côté. Les exécutables ne sont pas signés.

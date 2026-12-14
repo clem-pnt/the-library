@@ -41,3 +41,15 @@ Le [film](proofs/v11/montage.jpg) a été rendu avec Movie Maker en Forward+ à 
 - [AppImage](proofs/v11/appimage.txt) a passé l’extraction, la comparaison de l’exécutable, la vérification des icônes et de l’entrée de bureau, puis la suite et les deux parcours via `--appimage-extract-and-run`.
 - macOS a fait l’objet d’un contrôle structurel du ZIP, du plist, de l’icône, du droit d’exécution, des tranches arm64 et x86-64 et des 223 entrées du PCK Godot, tailles et empreintes internes comprises. Aucune exécution sur Mac.
 - Le [manifeste SHA-256](proofs/v11/SHA256SUMS.txt) couvre les cinq distributions et le film. Les sept fichiers joints, manifeste compris, ont été comparés aux empreintes retournées par GitHub.
+
+## Paquets .deb, .rpm et .msi (branche `paquets-deb-rpm-msi`)
+
+Construits par `tools/distro.sh` à partir des archives publiées de la release v1.1.0, dont les sommes SHA-256 ont été vérifiées avant usage. Aucun réexport du jeu.
+
+| Paquet | Vérification | Résultat |
+| --- | --- | --- |
+| `.deb` (amd64) | `lintian` ; installation `dpkg -i` sur Ubuntu 24.04 ; suite et deux traversées lancées par `/usr/games/la-part-du-silence` ; désinstallation | 57/57, 2/2, désinstallation propre (aucun fichier restant dans `/opt` ni `/usr/games`) |
+| `.rpm` (x86_64) | installation dans une racine isolée ; empreinte de l'exécutable ; suite | exécutable identique à l'archive testée, 57/57 |
+| `.msi` (x64) | tables `Directory` et `Shortcut` ; extraction `msiextract` ; empreintes | `Sorne.exe` et `Sorne.pck` identiques au ZIP testé ; raccourcis Menu Démarrer et Bureau présents |
+
+Erreurs `lintian` restantes, propres à la politique de l'archive Debian et assumées pour un paquet tiers : fichiers dans `/opt`, bibliothèques intégrées à l'exécutable Godot (freetype, libjpeg, jsoncpp). Non vérifié : installation `.rpm` sur une vraie Fedora/openSUSE, installation `.msi` sur Windows (pas de Windows ni de Wine ici). Le `.msi` pèse 190 Mo, car `wixl` ne compresse pas le cabinet ; l'installateur NSIS existant reste le choix conseillé pour un particulier.
