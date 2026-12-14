@@ -4,6 +4,12 @@ Une bibliothèque, à minuit. Une fiche à rendre depuis trente ans. Dans les tr
 
 Jeu solo d’horreur en vue subjective, entièrement en français. Trois salles, six documents à examiner et deux fins. Le jeu contient des poursuites, des sons soudains, des lieux sombres et un récit d’inondation et d’exclusion. Pas de gore explicite.
 
+## Télécharger la version 1.0.0
+
+[Windows x64](https://github.com/clem-pnt/the-library/releases/download/v1.0.0/La-Part-du-silence-Windows.zip) · [Linux x86-64](https://github.com/clem-pnt/the-library/releases/download/v1.0.0/La-Part-du-silence-Linux.zip) · [Bande-annonce de 70 secondes](https://github.com/clem-pnt/the-library/releases/download/v1.0.0/La-Part-du-silence.mp4)
+
+[Voir la version complète, les sources et les sommes SHA-256](https://github.com/clem-pnt/the-library/releases/tag/v1.0.0)
+
 ## Jouer
 
 Décompressez l’archive de votre plateforme dans un dossier accessible en écriture. Aucun compte, moteur ou téléchargement supplémentaire n’est requis pour jouer.
