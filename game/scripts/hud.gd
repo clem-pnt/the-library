@@ -43,7 +43,8 @@ func list_rows(x,y,w,h):
   var value = ""
   if g.mode=="options" and j<g.OPT.size():
    var v = g.options[g.OPT[j]]
-   if v is bool:value = "Oui" if v else "Non"
+   if g.OPT[j]=="high":value = "Haute" if v else "Basse"
+   elif v is bool:value = "Oui" if v else "Non"
    elif j==3:value = str(int(v))+"°"
    else:value = str(roundi(v*100 if j==0 else v))+" %"
    value = "‹   "+value+"   ›"
@@ -136,7 +137,7 @@ func _draw():
    elif g.mode=="confirm":
     center("Le dossier existant sera remplacé au début de la partie.",216,23,SANS)
     list_rows(309,305,662,56)
-   else:list_rows(309,132,662,41)
+   else:list_rows(309,132,662,38)
    center(g.message if g.message!="" else ("Croix   Naviguer     /     A   Valider     /     B   Retour" if g.controller else "Flèches   Naviguer     /     Entrée   Valider     /     Échap   Retour"),675,18,MONO,GOLD)
   "intro","reveal","end","credits":
    dim(.89)

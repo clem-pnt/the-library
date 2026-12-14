@@ -25,6 +25,7 @@ var gate_open = {-1:false,1:false}
 var data_ref = {}
 var visited = false
 var leaf = null
+var high = RenderingServer.get_current_rendering_method()=="forward_plus"
 
 func material(key):
  if mats.has(key):
@@ -142,6 +143,20 @@ func build(data,i,sides=[]):
  env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
  env.tonemap_exposure = 1.0
  env.tonemap_white = 3.2
+ if high:
+  env.ssao_enabled=true
+  env.ssao_radius=.72
+  env.ssao_intensity=2.3
+  env.ssil_enabled=true
+  env.ssil_radius=2
+  env.glow_enabled=true
+  env.glow_blend_mode=Environment.GLOW_BLEND_MODE_ADDITIVE
+  env.glow_intensity=.45
+  env.volumetric_fog_enabled=true
+  env.volumetric_fog_density=.018
+  env.volumetric_fog_albedo=Color("abbabf")
+  env.volumetric_fog_anisotropy=.53
+  env.fog_density=.025
  flooring("tiles" if i==1 else "parquet",Vector3(0,-.061,0),Vector3(16,.12,24),Vector2(5,8))
  flooring(data.carpet,Vector3(0,.003,0),Vector3(3.1,.009,23.98),Vector2(1,8))
  box("dark",Vector3(0,7.23,0),Vector3(16,.3,24))
@@ -189,7 +204,7 @@ func build(data,i,sides=[]):
   if j<4:
    part("Vault",Vector3(0,0,z-2.5))
    part("Pendant",Vector3(0,3.87,z-2.5))
-   volume(Vector3(0,2.97,z-2.5),Color(data.light))
+   if not high:volume(Vector3(0,2.97,z-2.5),Color(data.light))
    aura(Vector3(0,3.83,z-2.5),Color(1,.79,.43,.65),4.8)
    light(Vector3(0,3.29,z-2.5),Color(data.light),2.1,5.75)
  for z in [10.5,-11.5]:

@@ -22,3 +22,6 @@ Les deux programmes exportés ont parcouru les deux branches avec et sans affich
 
 ## 08 • Niveau continu et énigmes (branche `niveau-continu-et-enigmes`)
 Reprise par Claude. Les trois salles sont construites ensemble et reliées par des portes latérales : la cote juste ouvre la porte, on revient librement en arrière, chaque salle garde son Blanc. Les énigmes ne s’énoncent plus elles-mêmes : la cote I croise une fiche avec les plaques des allées et l’ordre du récit (837), la cote II demande de déduire des heures et de lire les secteurs sur les caisses (381), la cote III impose de compter huit bobines dont deux cachées dans les salles précédentes (000). Une cote fausse attire le Blanc. 57 assertions, deux parcours avec aller-retour, rendu OpenGL vérifié. Prochaine étape : passe graphique et paquets de distribution.
+
+## 09 • Choisir Forward+ ou Compatibilité au démarrage
+Départ f7194c3. Référence et rendu capturés, saturation absente, 57 assertions et deux fins validées. Le volume Vulkan et le contraste des reliefs sont visibles. La bascule par qualite.cfg est vérifiée. Étape suivante, lumière indirecte et puits de jour.

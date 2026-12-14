@@ -57,8 +57,8 @@ var title_time = 0.0
 var danger = ""
 var retry = false
 var ui_lock = false
-const OPT = ["gain","volume","look","fov","shadows","bob","subs","grain","full","assist"]
-const LABELS = ["Luminosité","Volume général","Sensibilité","Champ de vision","Ombres de la lampe","Balancement","Sous-titres sonores","Grain","Plein écran","Blanc ralenti"]
+const OPT = ["gain","volume","look","fov","shadows","bob","subs","grain","full","assist","high"]
+const LABELS = ["Luminosité","Volume général","Sensibilité","Champ de vision","Ombres de la lampe","Balancement","Sous-titres sonores","Grain","Plein écran","Blanc ralenti","Qualité au redémarrage"]
 var fx = ColorRect.new()
 
 func _ready():
@@ -67,6 +67,7 @@ func _ready():
  var calibrated = record.load_options() and not auto_mode
  record.load_slot()
  options = record.options if not auto_mode else record.defaults()
+ options.high = RenderingServer.get_current_rendering_method()=="forward_plus"
  add_child(level)
  add_child(world_env)
  add_child(cam)
@@ -452,9 +453,10 @@ func back():
   "pause":show_mode("walk")
   "options":
    record.write_json("preferences.json",options)
+   save_renderer()
    show_mode(previous)
   "keys","bind":
-   if mode=="keys":show_mode("options",10)
+   if mode=="keys":show_mode("options",OPT.size())
    else:show_mode("keys",cursor)
   "read":show_mode("dossier" if from_dossier else "walk")
   "code","dossier":show_mode("walk")
@@ -466,6 +468,7 @@ func confirm():
  match mode:
   "calibrate":
    record.write_json("preferences.json",options)
+   save_renderer()
    show_mode("title")
   "intro":
    inventory.clear()
@@ -616,3 +619,9 @@ func _notification(what):
 
 func _process(_dt):
  if not ui_lock and tour and "--bench" in args:tour.bench()
+
+func save_renderer():
+ if auto_mode:return
+ var override = ConfigFile.new()
+ override.set_value("rendering","renderer/rendering_method","forward_plus" if options.high else "gl_compatibility")
+ if override.save("user://qualite.cfg")!=OK:caption("Impossible de mémoriser le rendu.")
