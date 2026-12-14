@@ -67,9 +67,11 @@ func run():
      g.room.entity.visible=true
      g.room.entity.position=Vector3(0,0,2.25)
      g.room.drift(u)
+     g.distortion()
      g.fx.material.set_shader_parameter("threat",.85)
     7:
      g.room.entity.visible=false
+     g.distortion()
      g.fx.material.set_shader_parameter("threat",0)
      pose(2,Vector3(1.7+.3*u,1.43,5.65),Vector3(4.1,.98,5.65))
    await process_frame

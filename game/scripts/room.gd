@@ -340,23 +340,28 @@ func route(a,b):
 func make_white():
  entity = Node3D.new()
  add_child(entity)
+ var ink=ShaderMaterial.new()
+ ink.shader=preload("res://art/ink.gdshader")
  for j in 17:
   var strip = box("void",Vector3((j-8)*.031,1.29,0),Vector3(.035,2.61-abs(j-8)*.1+sin(j*3.1)*.25,.093),Vector3.ONE,entity)
   strip.rotation.z = .03*cos(j)
+  strip.material_override=ink
+  strip.position.z=.016*sin(j*.7)
+ aura_on_white(entity)
  box("cut",Vector3(.03,1.55,.064),Vector3(.012,1.72,.012),Vector3.ONE,entity)
- for j in 42:
-  leaves.append(box("paper" if j%4 else "void",Vector3.ZERO,Vector3(.12,.19,.004),Vector3.ONE,entity))
+ for j in 83:
+  leaves.append(box("paper" if j%4 else "void",Vector3.ZERO,Vector3(.065+.015*(j%6),.108+.019*(j%6),.004),Vector3.ONE,entity))
  var l = OmniLight3D.new()
  entity.add_child(l)
  l.position = Vector3(0,1.35,.2)
- l.light_color = Color("e3eaff")
- l.light_energy = 2.4
+ l.light_color = Color("b9e4ff")
+ l.light_energy = 2.85
  l.omni_range = 3.1
 
 func drift(t):
  for j in leaves.size():
   var a = j*7.31+t*(1+j%4*.3)
-  leaves[j].position = Vector3(cos(a)*(.36+j%5*.08),fposmod(j*1.17+.38*t,2.85),sin(a)*.47)
+  leaves[j].position = Vector3(cos(a)*(.34+j%7*.088),fposmod(j*1.17+.38*t,2.85),sin(a)*(.34+j%7*.059))
   leaves[j].rotation = Vector3(a,j*2.4+t,sin(a*2))
 
 # Soft halos fade naturally against opaque geometry. Floor decals approximate contact shadows.
@@ -553,3 +558,11 @@ func gate_frame(side):
  box("dark",Vector3(0,3.2,.15),Vector3(2.23,.33,.06),Vector3.ONE,frame)
  plaque(rooms_label(side),Vector3(7.726*side,3.2,10),-side*PI/2,.0028)
  box("stone",Vector3(0,-.045,0),Vector3(2.24,.095,.55),Vector3.ONE,frame)
+
+func aura_on_white(parent):
+ var spill=OmniLight3D.new()
+ parent.add_child(spill)
+ spill.position=Vector3(0,.35,-.34)
+ spill.light_color=Color("82ddff")
+ spill.omni_range=1.6
+ spill.light_energy=1.7

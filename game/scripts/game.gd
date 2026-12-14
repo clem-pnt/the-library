@@ -315,6 +315,16 @@ func walk(dt,v,run):
  mixer.mix(dt,ai.alert,monster.position,ai.active)
  fx.material.set_shader_parameter("threat",ai.alert if ai.active else 0)
  update_cam(dt)
+ distortion()
+
+func distortion():
+ var middle=room.entity.global_position+Vector3.UP*1.35
+ var d=cam.global_position.distance_to(middle)
+ var tear=Vector3.ZERO
+ if room.entity.visible and d<6 and not cam.is_position_behind(middle) and room.clear(pos,Vector2(middle.x,middle.z)):
+  var center=cam.unproject_position(middle)/get_viewport().get_visible_rect().size
+  tear=Vector3(center.x,center.y,1.-smoothstep(1.,6.,d))
+ fx.material.set_shader_parameter("tear",tear)
 
 func finish(status=0):
  if ui_lock:return
@@ -369,6 +379,7 @@ func transition(caught):
  wait = 2 if caught else 1.3
 
 func show_mode(next,selected=0):
+ fx.material.set_shader_parameter("tear",Vector3.ZERO)
  mode = next
  cursor = selected
  message = ""
