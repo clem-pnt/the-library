@@ -102,6 +102,33 @@ func unit():
  event.keycode = KEY_U
  g._input(event)
  check(g.options.keys["Avancer"]==KEY_U,"remap")
+ g.options = r.defaults()
+ g.show_mode("walk")
+ pad(JOY_BUTTON_Y)
+ check(not g.lit,"gamepad light")
+ pad(JOY_BUTTON_START)
+ check(g.mode=="pause","gamepad pause")
+ pad(JOY_BUTTON_DPAD_DOWN)
+ pad(JOY_BUTTON_A)
+ check(g.mode=="dossier","gamepad dossier")
+ pad(JOY_BUTTON_B)
+ check(g.mode=="walk","gamepad return")
+ g.start(2)
+ g.inventory = [0,1,2,3]
+ g.target = 0
+ g.interact()
+ pad(JOY_BUTTON_A)
+ g.target = 1
+ g.interact()
+ pad(JOY_BUTTON_A)
+ g.target = 2
+ g.interact()
+ for i in 4:pad(JOY_BUTTON_A)
+ check(g.mode=="walk" and g.room.opened,"gamepad three zeros")
+ g.show_mode("title")
+ pad(JOY_BUTTON_DPAD_DOWN)
+ pad(JOY_BUTTON_A)
+ check(g.zone==2 and g.room.opened and g.mode=="walk","continue to final choice")
  if not g.ui_lock:
   print("PASS systems: ",checks," assertions")
   g.finish()
@@ -185,3 +212,9 @@ func navigate(dt):
  g.walk(dt,g.pos.direction_to(next).rotated(g.yaw),true)
  meters += old.distance_to(g.pos)
  if not g.room.free_at(g.pos,.319):check(false,"escaped floor")
+
+func pad(button):
+ var event = InputEventJoypadButton.new()
+ event.button_index = button
+ event.pressed = true
+ g._input(event)

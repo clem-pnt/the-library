@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+BENCH Les Prêts (1920, 1080) | fps 4.26 | median 229.94 ms | p95 288.26 ms | calls 382.0
+BENCH Le Dépôt des eaux (1920, 1080) | fps 4.89 | median 197.84 ms | p95 259.25 ms | calls 409.0
+BENCH La Réserve des voix (1920, 1080) | fps 4.48 | median 218.40 ms | p95 284.98 ms | calls 462.0

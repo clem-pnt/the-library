@@ -1,0 +1,6 @@
+00b0:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+0024:fixme:win:DisableProcessWindowsGhosting : stub
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS systems: 37 assertions

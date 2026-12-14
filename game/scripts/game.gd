@@ -49,7 +49,6 @@ var tour
 var auto_mode = false
 var title_time = 0.0
 var danger = ""
-var fading = 0.0
 var retry = false
 var ui_lock = false
 const OPT = ["gain","volume","look","fov","shadows","bob","subs","grain","full","assist"]
@@ -161,6 +160,7 @@ func aim():
 
 func interact():
  if target<0:return
+ motion = Vector2.ZERO
  if target<2:
   page = target
   file_zone = zone
@@ -225,6 +225,12 @@ func walk(dt,v,run):
   mixer.play("erase")
   transition(true)
   return
+ # Each fixture loses power smoothly as the erasure field reaches it.
+ for j in 4:
+  var lamp = room.lamps[j]
+  var distance = Vector2(lamp.position.x,lamp.position.z).distance_to(ai.pos)
+  var power = 2.1 if not ai.active else lerpf(.44,2.1,smoothstep(.72,3.8,distance))
+  lamp.light_energy = move_toward(lamp.light_energy,power,dt*2.7)
  if ai.state==White.CHASE and before!=White.CHASE:
   mixer.play("knock",-6,room.entity.position+Vector3.UP,.7)
  danger = ""
@@ -272,6 +278,8 @@ func apply():
 func save_slot():
  if not record.save(zone,inventory,room.opened):
   caption("Écriture du dossier impossible.")
+  return false
+ return true
 
 func load_slot():
  if not record.load_slot():
@@ -337,9 +345,8 @@ func select_row():
   "Dossier":show_mode("dossier")
   "Touches":show_mode("keys")
   "Sauvegarder":
-   save_slot()
    show_mode("walk")
-   caption("Dossier sauvegardé. Reprise à l’entrée de la salle.")
+   if save_slot():caption("Dossier sauvegardé. Reprise à l’entrée de la salle.")
   "Réinitialiser":
    options.keys = record.defaults().keys
    show_mode("keys")
@@ -411,7 +418,7 @@ func add_digit(n):
   mixer.play("tick")
 
 func _input(e):
- if not room or ui_lock or mode=="loading":return
+ if not room or ui_lock or mode=="loading" or tour:return
  if e is InputEventMouseMotion:
   if mode=="walk":
    yaw -= e.relative.x*.00002*options.look
@@ -454,6 +461,8 @@ func _input(e):
    elif e.physical_keycode==int(options.keys.Interagir):interact()
    elif e.physical_keycode==int(options.keys.Lampe):toggle_light()
    elif e.physical_keycode==int(options.keys.Dossier):show_mode("dossier")
+  elif mode=="code" and e.physical_keycode>=KEY_0 and e.physical_keycode<=KEY_9:
+   add_digit(e.physical_keycode-KEY_0)
   else:menu_key(e.keycode)
  elif e is InputEventJoypadButton and e.pressed:
   controller = true

@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Title -> play 0
+  Les Prêts OK, 2 files
+  capture 1 at (-6.752133, -3.055371) approaching 0
+  capture 1 at (-5.627061, -4.395481) approaching 2
+  Le Dépôt des eaux OK, 4 files
+  La Réserve des voix OK, 6 files
+  CREDITS — Les ayants droit
+Title -> play 1
+  Les Prêts OK, 2 files
+  capture 1 at (-6.752133, -3.055371) approaching 0
+  capture 1 at (-5.627061, -4.395481) approaching 2
+  Le Dépôt des eaux OK, 4 files
+  La Réserve des voix OK, 6 files
+  CREDITS — Le titulaire
+PASS both routes | 4281 physics ticks | 235 m | 4 captures

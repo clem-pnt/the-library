@@ -10,3 +10,6 @@ Trois salles jouables. Le Dépôt conserve les marques de crue et des caisses qu
 
 ## 04 • Traversées et première recette
 Le bot franchit les deux dénouements sur la scène, 4 411 pas physiques et quatre captures. Tests de systèmes sur les deux premières distributions. Suppression de la dépendance au clavier physique en mode sans affichage. Attente du drainage des flux audio avant la fermeture. Revue des 18 écrans, des trois salles et de la bande-annonce provisoire à 4 i/s. Correction de la distance de poursuite dans le montage. Prochaine étape : éclairage local, seconde recette des binaires et performances.
+
+## 05 • Éclairage et validation
+Occultation par le cœur des rayonnages, réponse des suspensions au passage du Blanc, brume locale intégrée sur le rayon de vue et calcul hors ligne d'un rebond diffus sur le sol. Saisie physique des chiffres sur AZERTY et six vérifications de boutons de manette supplémentaires. Exports sans avertissement. 37 assertions et les deux parcours passent sur sources et sur chaque distribution en mode sans affichage. 235 m et quatre captures sur le double parcours final. Mesures à 1 920 × 1 080 sur llvmpipe. Prochaine étape : vérification graphique, capture finale et emballage.

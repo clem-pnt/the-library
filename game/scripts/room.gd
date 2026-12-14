@@ -93,6 +93,12 @@ func block(x,z,w,d):
 
 func stack(x,z,index,angle=0.0):
  var pos = Vector3(x,0,z)
+ var occ = OccluderInstance3D.new()
+ occ.occluder = BoxOccluder3D.new()
+ occ.occluder.size = Vector3(3.12,2.96,.14)
+ occ.position = pos+Vector3.UP*1.52
+ occ.rotation.y = angle
+ add_child(occ)
  var near = part("Shelf"+str(index%3),pos,angle)
  var far = part("Shelf3",pos,angle)
  near.visibility_range_end = 10.0
@@ -127,8 +133,8 @@ func build(data,i):
  env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
  env.tonemap_exposure = 1.0
  env.tonemap_white = 3.2
- box("tiles" if i==1 else "parquet",Vector3(0,-.061,0),Vector3(16,.12,24),Vector3(5,8,1))
- box(data.carpet,Vector3(0,.003,0),Vector3(3.1,.009,23.98),Vector3(1,8,1))
+ flooring("tiles" if i==1 else "parquet",Vector3(0,-.061,0),Vector3(16,.12,24),Vector2(5,8))
+ flooring(data.carpet,Vector3(0,.003,0),Vector3(3.1,.009,23.98),Vector2(1,8))
  box("dark",Vector3(0,7.23,0),Vector3(16,.3,24))
  for side in [-1,1]:
   box("lime",Vector3(8.08*side,3.55,0),Vector3(.18,7.2,24),Vector3(6,2,1))
@@ -154,6 +160,7 @@ func build(data,i):
   if j<4:
    part("Vault",Vector3(0,0,z-2.5))
    part("Pendant",Vector3(0,3.87,z-2.5))
+   volume(Vector3(0,2.97,z-2.5),Color(data.light))
    aura(Vector3(0,3.83,z-2.5),Color(1,.79,.43,.65),4.8)
    light(Vector3(0,3.29,z-2.5),Color(data.light),2.1,5.75)
  for z in [10.5,-11.5]:
@@ -315,3 +322,29 @@ func dress():
     var tag = part("File",Vector3(1.85*s,2.32,z))
     tag.rotation.z = -.095*s
     tag.rotation.y = z
+
+func volume(p,hue):
+ var node = MeshInstance3D.new()
+ var shape = SphereMesh.new()
+ shape.radius = 1
+ shape.height = 2
+ shape.radial_segments = 20
+ shape.rings = 12
+ node.mesh = shape
+ node.scale = Vector3(1.67,2.43,1.67)
+ node.position = p
+ var m = ShaderMaterial.new()
+ m.shader = preload("res://art/mist.gdshader")
+ m.set_shader_parameter("tint",hue)
+ node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ node.material_override = m
+ add_child(node)
+
+func flooring(key,p,extent,scale_uv):
+ var floor_mesh = box(key,p,extent)
+ var m = ShaderMaterial.new()
+ m.shader = preload("res://art/floor.gdshader")
+ m.set_shader_parameter("finish_map",material(key).albedo_texture)
+ m.set_shader_parameter("bounce",load("res://art/bounce%d.png"%zone))
+ m.set_shader_parameter("repeat_uv",scale_uv)
+ floor_mesh.material_override = m
