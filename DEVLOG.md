@@ -25,3 +25,6 @@ Reprise par Claude. Les trois salles sont construites ensemble et reliées par d
 
 ## 09 • Choisir Forward+ ou Compatibilité au démarrage
 Départ f7194c3. Référence et rendu capturés, saturation absente, 57 assertions et deux fins validées. Le volume Vulkan et le contraste des reliefs sont visibles. La bascule par qualite.cfg est vérifiée. Étape suivante, lumière indirecte et puits de jour.
+
+## 10 • Éclairer les nefs par les verrières et VoxelGI
+Essais SDFGI et VoxelGI, 902 et 526 ms de calcul graphique par image de revue sur llvmpipe. Trois volumes à deux rebonds retenus. Ombres des suspensions, SSAO et SSIL en haute qualité. Portes encore sombres. 57/57, 2/2.

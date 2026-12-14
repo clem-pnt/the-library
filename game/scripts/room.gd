@@ -75,6 +75,7 @@ func light(pos,tint,power,radius,shadow=false):
  var l = OmniLight3D.new()
  l.light_color = tint
  l.light_energy = power
+ l.light_indirect_energy = 1.4
  l.omni_range = radius
  l.omni_attenuation = 1.24
  l.shadow_enabled = shadow
@@ -144,6 +145,15 @@ func build(data,i,sides=[]):
  env.tonemap_exposure = 1.0
  env.tonemap_white = 3.2
  if high:
+  var baked="res://art/irradiance%d.res"%zone
+  if ResourceLoader.exists(baked) and not "--bake" in OS.get_cmdline_user_args():
+   var probe=VoxelGI.new()
+   add_child(probe)
+   probe.position=Vector3(0,3.55,0)
+   probe.size=Vector3(21,10,26)
+   probe.subdiv=VoxelGI.SUBDIV_64
+   probe.data=load(baked)
+  env.ambient_light_energy=.126
   env.ssao_enabled=true
   env.ssao_radius=.72
   env.ssao_intensity=2.3
@@ -205,8 +215,8 @@ func build(data,i,sides=[]):
    part("Vault",Vector3(0,0,z-2.5))
    part("Pendant",Vector3(0,3.87,z-2.5))
    if not high:volume(Vector3(0,2.97,z-2.5),Color(data.light))
-   aura(Vector3(0,3.83,z-2.5),Color(1,.79,.43,.65),4.8)
-   light(Vector3(0,3.29,z-2.5),Color(data.light),2.1,5.75)
+   aura(Vector3(0,3.83,z-2.5),Color(Color(data.light),.47),4.3)
+   light(Vector3(0,3.29,z-2.5),Color(data.light),2.1,5.75,high)
  for z in [10.5,-11.5]:
   part("Vault",Vector3(0,0,z)).scale.z = .6 if z>0 else .2
  part("Dial",Vector3(0,4.93,-11.7))
@@ -237,6 +247,7 @@ func build(data,i,sides=[]):
    var paper = box("paper",p+Vector3(.61,1.081+.008*k,.07),Vector3(.32,.006,.42))
    paper.rotation.y = k*.21
  dress()
+ clerestory()
  make_grid()
  make_white()
  atmosphere()
@@ -430,6 +441,39 @@ func flooring(key,p,extent,scale_uv):
  var m = ShaderMaterial.new()
  m.shader = preload("res://art/floor.gdshader")
  m.set_shader_parameter("finish_map",material(key).albedo_texture)
- m.set_shader_parameter("bounce",load("res://art/bounce%d.png"%zone))
+
  m.set_shader_parameter("repeat_uv",scale_uv)
  floor_mesh.material_override = m
+
+# Leaded clerestory. Source and projected beam share a centre above the nave.
+func clerestory():
+ var tint = [Color("94c7e4"),Color("78e7df"),Color("ffb28b")][zone]
+ for j in 4:
+  var s = 1 if j%2==0 else -1
+  var p = Vector3(s*2.18,5.77,6.45-j*5)
+  var frame = Node3D.new()
+  add_child(frame)
+  frame.position = p
+  frame.rotation.z = s*.60
+  var glass = box("light",Vector3.ZERO,Vector3(.06,1.16,2.1),Vector3.ONE,frame)
+  var m = material("light").duplicate()
+  m.albedo_color=tint
+  m.emission=tint
+  m.emission_energy_multiplier=1.6
+  glass.material_override=m
+  glass.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  for k in range(-3,4):
+   box("dark",Vector3(-s*.06,0,k*.35),Vector3(.09,1.25,.04),Vector3.ONE,frame)
+  for y in [-.58,0,.58]:
+   box("gold",Vector3(-s*.06,y,0),Vector3(.09,.054,2.19),Vector3.ONE,frame)
+  var shaft = SpotLight3D.new()
+  add_child(shaft)
+  shaft.position = p-Vector3(s*.32,.24,0)
+  shaft.look_at(Vector3(-s*1.65,0,p.z-.6))
+  shaft.light_color = tint
+  shaft.light_energy = 6.4
+  shaft.light_volumetric_fog_energy = 4
+  shaft.spot_range = 9.2
+  shaft.spot_angle = 19
+  shaft.spot_angle_attenuation = .68
+  shaft.shadow_enabled = high

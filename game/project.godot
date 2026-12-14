@@ -24,6 +24,3 @@ environment/volumetric_fog/volume_size=64
 environment/volumetric_fog/volume_depth=48
 environment/ssao/quality=1
 environment/ssil/quality=1
-environment/sdfgi/probe_ray_count=0
-environment/sdfgi/frames_to_converge=2
-environment/sdfgi/frames_to_update_lights=2
