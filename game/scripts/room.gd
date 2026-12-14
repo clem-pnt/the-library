@@ -38,6 +38,24 @@ func material(key):
   m.albedo_texture = load("res://art/"+key+".png")
   m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
  m.roughness = 0.74
+ var finish="marble" if key=="stone" else key
+ if finish in ["oak","marble","paper","card","tiles","parquet","red","blue","runner"]:
+  var base="res://art/"+finish
+  if finish in ["red","blue","runner"]:
+   m.albedo_texture=load(base+"_worn.png")
+  elif finish in ["marble","paper"]:
+   m.albedo_texture=load(base+".png")
+   m.albedo_color=Color.WHITE
+  if high:
+   m.normal_enabled=true
+   m.normal_texture=load(base+"_n.png")
+   m.normal_scale=.72
+   m.roughness_texture=load(base+"_orm.png")
+   m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+   m.roughness=1
+   m.ao_enabled=true
+   m.ao_texture=m.roughness_texture
+   m.ao_light_affect=.74
  if key == "gold":
   m.metallic = 0.55
   m.roughness = 0.33
@@ -45,8 +63,8 @@ func material(key):
   m.emission_enabled = true
   m.emission = m.albedo_color
   m.emission_texture = m.albedo_texture
-  m.emission_energy_multiplier = {"clock":0.42,"card":0.19}.get(key,2.1)
- if key in ["void","cut","card"]:
+  m.emission_energy_multiplier = {"clock":0.42,"card":0.18}.get(key,2.1)
+ if key in ["void","cut"] or (key=="card" and not high):
   m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
  mats[key] = m
  return m
@@ -113,6 +131,14 @@ func stack(x,z,index,angle=0.0):
  add_child(occ)
  var near = part("Shelf"+str(index%3),pos,angle)
  var far = part("Shelf3",pos,angle)
+ # Offset by complete bindings in the 20 x 5 atlas. Each shelf uses another run.
+ for surface in near.mesh.get_surface_count():
+  if near.mesh.surface_get_material(surface).resource_name=="spines":
+   var leather=material("spines").duplicate()
+   var serial=index+zone*7+(9 if x<0 else 0)
+   leather.uv1_offset=Vector3((serial*7%20)*.05,(serial*3%5)*.2,0)
+   leather.albedo_color=Color.from_hsv(.065+.08*sin(serial),.12,.87+.11*cos(serial))
+   near.set_surface_override_material(surface,leather)
  near.visibility_range_end = 10.0
  far.visibility_range_begin = 10.0
  if angle == 0:
@@ -437,13 +463,7 @@ func volume(p,hue):
  add_child(node)
 
 func flooring(key,p,extent,scale_uv):
- var floor_mesh = box(key,p,extent)
- var m = ShaderMaterial.new()
- m.shader = preload("res://art/floor.gdshader")
- m.set_shader_parameter("finish_map",material(key).albedo_texture)
-
- m.set_shader_parameter("repeat_uv",scale_uv)
- floor_mesh.material_override = m
+ box(key,p,extent,Vector3(scale_uv.x,scale_uv.y,1))
 
 # Leaded clerestory. Source and projected beam share a centre above the nave.
 func clerestory():

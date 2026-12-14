@@ -28,3 +28,6 @@ Départ f7194c3. Référence et rendu capturés, saturation absente, 57 assertio
 
 ## 10 • Éclairer les nefs par les verrières et VoxelGI
 Essais SDFGI et VoxelGI, 902 et 526 ms de calcul graphique par image de revue sur llvmpipe. Trois volumes à deux rebonds retenus. Ombres des suspensions, SSAO et SSIL en haute qualité. Portes encore sombres. 57/57, 2/2.
+
+## 11 • Relief, usure et patines
+Les cartes de normales et de rugosité cassent les reflets du parquet et du carrelage. Dans matieres.jpg la porte latérale et les caractères en bout de travée restent à reprendre. Son sans écrêtage, 57/57 et 2/2.
