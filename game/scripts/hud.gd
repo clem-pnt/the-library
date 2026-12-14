@@ -151,3 +151,8 @@ func _draw():
    dim(.99)
    center("Le Blanc est passé." if g.retry else g.rooms[g.zone+1].title,349,47,SERIF)
    center("Reprise à l’entrée  /  Fiches conservées" if g.retry else "C L A S S E M E N T    E N    C O U R S",414,19,MONO,GOLD)
+  "card":
+   dim(1)
+   rule(487,292,306)
+   center(g.tour.LINES[g.tour.scene],376,52 if g.tour.scene!=14 else 46,SERIF)
+   rule(487,435,306)

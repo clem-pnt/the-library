@@ -57,7 +57,7 @@ const LABELS = ["Luminosité","Volume général","Sensibilité","Champ de vision
 var fx = ColorRect.new()
 
 func _ready():
- auto_mode = "--bot" in args or "--suite" in args or "--film" in args or "--bench" in args or "--check" in args
+ auto_mode = "--check-ui" in args or "--bot" in args or "--suite" in args or "--film" in args or "--bench" in args or "--check" in args
  record = preload("record.gd").new(auto_mode)
  var calibrated = record.load_options() and not auto_mode
  record.load_slot()
@@ -246,10 +246,14 @@ func finish(status=0):
  set_physics_process(false)
  set_process_input(false)
  mixer.stop_all()
+ for frame in 15:
+  await get_tree().process_frame
+  if DisplayServer.get_name()=="headless":OS.delay_msec(12)
  await get_tree().create_timer(.25).timeout
  get_tree().quit(status)
 
 func key_label(action):
+ if DisplayServer.get_name()=="headless":return OS.get_keycode_string(int(options.keys[action]))
  var key = DisplayServer.keyboard_get_keycode_from_physical(int(options.keys[action]))
  if key==0:key = int(options.keys[action])
  return OS.get_keycode_string(key)
@@ -532,3 +536,6 @@ func _notification(what):
  if what==NOTIFICATION_WM_CLOSE_REQUEST and mixer:finish()
  if what==NOTIFICATION_APPLICATION_FOCUS_OUT and mode=="walk" and room and not auto_mode:
   show_mode("pause")
+
+func _process(_dt):
+ if not ui_lock and tour and "--bench" in args:tour.bench()

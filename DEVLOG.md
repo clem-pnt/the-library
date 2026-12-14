@@ -7,3 +7,6 @@ Prêts construits dans Blender et instanciés sous Godot. Deux prises Movie Make
 
 ## 03 • Fonds municipal
 Trois salles jouables. Le Dépôt conserve les marques de crue et des caisses qui dévient le parcours. La Réserve possède ses magnétophones et ses fiches suspendues. Six pièces, trois annonces, deux issues. Intégration du titre, du calibrage, de l’inspection 3D, des commandes manette, des réglages et des sauvegardes. Prochaine étape : traversées par agent, tests d’états et revue des trois salles.
+
+## 04 • Traversées et première recette
+Le bot franchit les deux dénouements sur la scène, 4 411 pas physiques et quatre captures. Tests de systèmes sur les deux premières distributions. Suppression de la dépendance au clavier physique en mode sans affichage. Attente du drainage des flux audio avant la fermeture. Revue des 18 écrans, des trois salles et de la bande-annonce provisoire à 4 i/s. Correction de la distance de poursuite dans le montage. Prochaine étape : éclairage local, seconde recette des binaires et performances.
