@@ -16,19 +16,36 @@
       3.5,
       -6.5
     ],
-    "answer": "472",
+    "answer": "837",
     "announcement": "Service des retours. Neuf foyers en attente.",
     "files": [
       [
         "Règlement des prêts",
         "15 novembre 1994   /   Poste de nuit",
-        "Un prêt est échu depuis trente ans. Avant de le rendre, vérifiez les trois salles du fonds de Sorne.\n\nIci, chaque maison porte un chiffre. Classez les maisons par ordre alphabétique, puis tapez leurs chiffres dans cet ordre sur le pupitre, sous l’horloge.\n\nÀ la première fiche levée, le Blanc se met en marche. Tapis, lampe éteinte, profil bas. Gardez du bois entre lui et vous."
+        "Un prêt est échu depuis trente ans. Avant de le rendre, vérifiez les trois salles du fonds de Sorne.\n\nIci, chaque maison a laissé ses clés dans une allée. Relevez le numéro de ces allées sur les plaques des rayons, puis tapez-les sur le pupitre sous l’horloge, dans l’ordre où les familles ont parlé au micro.\n\nÀ la première fiche levée, le Blanc se met en marche. Tapis, lampe éteinte, profil bas. Gardez du bois entre lui et vous. Une cote fausse fait sonner la machine, et il l’entend."
       ],
       [
         "Les maisons de la rive",
         "15 novembre 1964   /   Fiche des clés",
-        "Verrière     —     2\nAulnes       —     4\nMôle           —     7\n\nLes camionnettes ont pris les gens avant l’aube. Pour obtenir une chambre en ville haute, chaque famille devait dire le nom de sa maison dans le micro.\n\nCe soir, l’eau passe au-dessus des toits. J’ai encore les clés.     J. V."
+        "Verrière     —     clés rangées à la Verrerie\nAulnes       —     clés rangées aux Forêts\nMôle           —     clés rangées à la Marine\n\nLes camionnettes ont pris les gens avant l’aube. Pour obtenir une chambre en ville haute, chaque famille devait dire le nom de sa maison dans le micro. Les Aulnes ont parlé les premiers, dans le noir. La Verrière a parlé la dernière, quand l’eau touchait déjà le pied du micro.\n\nCe soir, l’eau passe au-dessus des toits. J’ai encore les clés.     J. V."
       ]
+    ],
+    "aisles": [
+      "CARTES",
+      "PSAUMES",
+      "MARINE",
+      "HERBIERS",
+      "CHRONIQUES",
+      "LOIS",
+      "VERRERIE",
+      "FORÊTS"
+    ],
+    "next": "LE DÉPÔT DES EAUX",
+    "reel": [
+      6.3,
+      -10.6,
+      0,
+      "BOBINE 1\nLES AULNES\n1 VOIX  ·  RAYÉE"
     ]
   },
   {
@@ -54,13 +71,38 @@
       [
         "Le relevé de crue",
         "15 novembre 1964   /   Poste des eaux",
-        "06 h 00      Quai        —    secteur 1\n09 h 00      Pont        —    secteur 8\n11 h 00      Gare        —    secteur 3\n\nCe sont les heures où les rues ont disparu. Au Pont, j’ai dû monter sur le toit de l’autobus pour tenir le micro au sec. À la Gare, personne ne voulait lâcher la laisse du chien.     J. V."
+        "Le Quai a disparu au lever du jour, à six heures. Le Pont a tenu trois heures de plus. La Gare est tombée deux heures après le Pont. L’École et le Moulin, sur le coteau, n’ont jamais été atteints.\n\nAu Pont, j’ai dû monter sur le toit de l’autobus pour tenir le micro au sec. À la Gare, personne ne voulait lâcher la laisse du chien.     J. V."
       ],
       [
         "Repêchage des bandes",
         "16 novembre 1964   /   Archives sonores",
-        "Pour reconstituer la bobine, remontez le temps. Inscrivez les numéros de secteur, de la dernière rue submergée à la première.\n\nLa mairie a renvoyé la bande. Au montage, quelqu’un a remplacé les voix des familles sans bail par du silence. Pas de voix, pas de chambre. J’ai caché les chutes dans le dos des registres.     J. V."
+        "Pour reconstituer la bobine, remontez le temps : inscrivez le secteur de chaque rue submergée, de la dernière à la première. Les numéros de secteur sont peints sur les caisses de transfert.\n\nLa mairie a renvoyé la bande. Au montage, quelqu’un a remplacé les voix des familles sans bail par du silence. Pas de voix, pas de chambre. J’ai caché les chutes dans le dos des registres, et deux bobines dans les salles d’avant.     J. V."
       ]
+    ],
+    "aisles": [
+      "JAUGES",
+      "ÉCLUSES",
+      "CADASTRE",
+      "PLUVIOMÈTRES",
+      "CRUES",
+      "BARRAGES",
+      "TRAMWAYS",
+      "NAVIGATION"
+    ],
+    "prev": "LES PRÊTS",
+    "next": "LA RÉSERVE DES VOIX",
+    "crates": [
+      "SECTEUR 1\nQUAI",
+      "SECTEUR 8\nPONT",
+      "SECTEUR 3\nGARE",
+      "SECTEUR 6\nMOULIN",
+      "SECTEUR 5\nÉCOLE"
+    ],
+    "reel": [
+      -6.3,
+      -10.6,
+      0,
+      "BOBINE 2\nLE PONT\n1 VOIX  ·  RAYÉE"
     ]
   },
   {
@@ -87,13 +129,32 @@
       [
         "Le bordereau de radiation",
         "20 novembre 1964   /   Ville haute",
-        "Familles enregistrées sur les chutes       9\nVoix par famille                                           1\nVoix rayées de la liste officielle                 9\n\nJ’ai recollé les neuf voix bout à bout. Pour les sauver du Blanc, j’ai déclaré cette bande comme un seul lecteur et je lui ai prêté sa propre fiche. Prêt perpétuel.     J. V."
+        "Voix enregistrées sur les chutes           9\nBobines                                               8\nBobines restées dans les salles d’avant    2\nVoix rayées de la liste officielle       le compte des bobines\n\nJ’ai recollé les neuf voix bout à bout. Pour les sauver du Blanc, j’ai déclaré cette bande comme un seul lecteur et je lui ai prêté sa propre fiche. Prêt perpétuel.     J. V."
       ],
       [
         "À celui qui me lira",
         "14 novembre 1994   /   Dernière permanence",
         "Demain la machine rappellera tous les prêts. Pour ouvrir le registre, inscris le nombre de voix qui restent sur la liste officielle après radiation. Trois chiffres, même pour rien.\n\nSi tu te souviens à la fois du toit de l’autobus et de la laisse du chien, ne cherche pas lequel des deux souvenirs est le tien. Tous les deux le sont.     Jeanne Varet"
       ]
+    ],
+    "aisles": [
+      "ÉTAT CIVIL",
+      "BAUX",
+      "EXPROPRIATIONS",
+      "RELOGEMENTS",
+      "PHONOTHÈQUE",
+      "DÉLIBÉRATIONS",
+      "CONTENTIEUX",
+      "RADIATIONS"
+    ],
+    "prev": "LE DÉPÔT DES EAUX",
+    "reels": [
+      "BOBINE 3\nLA VERRIÈRE\n1 VOIX  ·  RAYÉE",
+      "BOBINE 4\nLE MÔLE\n1 VOIX  ·  RAYÉE",
+      "BOBINE 5\nLE QUAI\n1 VOIX  ·  RAYÉE",
+      "BOBINE 6\nLA GARE\n1 VOIX  ·  RAYÉE",
+      "BOBINE 7\nL’ÉCLUSE\n2 VOIX  ·  RAYÉES",
+      "BOBINE 8\nLE LAVOIR\n1 VOIX  ·  RAYÉE"
     ]
   }
 ]

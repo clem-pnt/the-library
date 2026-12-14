@@ -23,7 +23,7 @@ Décompressez l’archive de votre plateforme dans un dossier accessible en écr
 - **Windows x64** — lancez `Sorne.exe`. Laissez `Sorne.pck` à côté. Le programme est distribué sans signature commerciale.
 - **Linux x86-64** — depuis le dossier extrait, lancez `./Sorne.x86_64`. Si le désarchiveur a perdu le droit d’exécution, faites d’abord `chmod +x Sorne.x86_64`.
 
-Au premier lancement, ajustez la luminosité avec gauche et droite, puis validez avec Entrée ou A. Dans chaque salle, cherchez les deux tables latérales aux lampes vertes. Visez une fiche à courte distance. Le dossier permet de comparer les pièces à l’abri du danger. Sous l’horloge, composez les trois chiffres, validez, puis activez de nouveau le pupitre pour passer à la suite.
+Au premier lancement, ajustez la luminosité avec gauche et droite, puis validez avec Entrée ou A. Dans chaque salle, cherchez les deux tables latérales aux lampes vertes. Visez une fiche à courte distance. Le dossier permet de comparer les pièces à l’abri du danger, mais les indices décisifs sont dans le décor : plaques des allées, caisses, bobines. Sous l’horloge, composez les trois chiffres et validez. Une cote fausse fait sonner la machine et attire le Blanc. Une cote juste ouvre la porte latérale droite, près de l’entrée : les trois salles forment un seul bâtiment, et l’on peut revenir sur ses pas.
 
 Le tapis amortit les pas. Le Blanc suit un bruit jusqu’à sa source. Un rayon de livres coupe sa vue. Pour le semer, courez jusqu’à un angle, changez de direction et marchez accroupi, lampe éteinte. Les feuilles et les sous-titres indiquent son approche.
 

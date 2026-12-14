@@ -12,7 +12,7 @@ function check_routes() {
         cat "$log"
         if grep -Eq 'ERROR:|WARNING:|FAIL ' "$log"; then return 1; fi
         if [[ "$mode" == suite ]]; then
-            grep -q 'PASS systems: 37 assertions' "$log"
+            grep -q 'PASS systems: 57 assertions' "$log"
         else
             grep -q 'PASS both routes' "$log"
             grep -q 'CREDITS — Les ayants droit' "$log"

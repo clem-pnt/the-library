@@ -48,7 +48,7 @@ func tick(dt,room,player,crouch,lit,noise):
    path = room.route(pos,target)
    plan_time = .36
   var next = target
-  if not room.free_at(next,.25):next = Vector2(room.nearest(next))*.25
+  if not room.free_at(next,.25,false):next = Vector2(room.nearest(next))*.25
   if not room.clear(pos,target,.301):
    while path.size()>0 and pos.distance_to(path[0])<.17:
     path.remove_at(0)
@@ -61,9 +61,9 @@ func tick(dt,room,player,crouch,lit,noise):
   var speed = [1.18,1.96,2.88,0][state]
   face = pos.direction_to(next)
   var step = pos.move_toward(next,dt*speed)
-  if room.free_at(step,.25):
+  if room.free_at(step,.25,false):
    pos = step
-  if pos.distance_to(target)<.39 or (not room.free_at(target,.25) and pos.distance_to(Vector2(room.nearest(target))*.25)<.29) or (timer>15 and state!=CHASE):
+  if pos.distance_to(target)<.39 or (not room.free_at(target,.25,false) and pos.distance_to(Vector2(room.nearest(target))*.25)<.29) or (timer>15 and state!=CHASE):
    if state==PATROL:
     index = (index+1)%PATH.size()
     change(PATROL,PATH[index])

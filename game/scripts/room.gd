@@ -15,6 +15,16 @@ var opened = false
 var zone
 var grid = AStarGrid2D.new()
 var clock_light
+const White = preload("white.gd")
+var ai
+# Portes latérales : -1 = mur gauche (vers la salle précédente), 1 = mur droit (vers la suivante).
+const GATE_Z = 10.0
+const GATE_HALF = 1.1
+var gates = {}
+var gate_open = {-1:false,1:false}
+var data_ref = {}
+var visited = false
+var leaf = null
 
 func material(key):
  if mats.has(key):
@@ -108,8 +118,10 @@ func stack(x,z,index,angle=0.0):
  else:
   block(x,z,1.02,3.35)
 
-func build(data,i):
+func build(data,i,sides=[]):
  zone = i
+ data_ref = data
+ for side in sides:gates[side] = true
  kit = KIT.instantiate()
  add_child(kit)
  kit.visible = false
@@ -117,10 +129,7 @@ func build(data,i):
   for j in n.mesh.get_surface_count():
    var source = n.mesh.surface_get_material(j).resource_name
    n.set_surface_override_material(j,material(source))
- var world = WorldEnvironment.new()
  env = Environment.new()
- world.environment = env
- add_child(world)
  env.background_mode = Environment.BG_COLOR
  env.background_color = Color(data.haze)
  env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -137,9 +146,26 @@ func build(data,i):
  flooring(data.carpet,Vector3(0,.003,0),Vector3(3.1,.009,23.98),Vector2(1,8))
  box("dark",Vector3(0,7.23,0),Vector3(16,.3,24))
  for side in [-1,1]:
-  box("lime",Vector3(8.08*side,3.55,0),Vector3(.18,7.2,24),Vector3(6,2,1))
+  if gates.has(side):
+   var a = GATE_Z-GATE_HALF
+   var b = GATE_Z+GATE_HALF
+   box("lime",Vector3(8.08*side,3.55,(a-12)/2),Vector3(.18,7.2,a+12),Vector3(5,2,1))
+   box("lime",Vector3(8.08*side,3.55,(b+12)/2),Vector3(.18,7.2,12-b),Vector3(.5,2,1))
+   box("lime",Vector3(8.08*side,5.1,GATE_Z),Vector3(.18,4.2,2*GATE_HALF),Vector3(.5,1,1))
+   box("oak",Vector3(8.0*side,3.08,GATE_Z),Vector3(.34,.16,2*GATE_HALF+.3))
+   for e in [-1,1]:box("oak",Vector3(8.0*side,1.5,GATE_Z+e*(GATE_HALF+.07)),Vector3(.34,3.0,.14))
+   plaque(rooms_label(side),Vector3(7.88*side,3.4,GATE_Z),-side*PI/2,.0032)
+   if side==1:
+    leaf = Node3D.new()
+    add_child(leaf)
+    leaf.position = Vector3(8.08,0,GATE_Z-GATE_HALF)
+    box("oak",Vector3(0,1.5,GATE_HALF),Vector3(.07,2.98,2*GATE_HALF-.04),Vector3(1,2,1),leaf)
+    box("gold",Vector3(-.06,1.1,2*GATE_HALF-.25),Vector3(.04,.05,.18),Vector3.ONE,leaf)
+  else:
+   box("lime",Vector3(8.08*side,3.55,0),Vector3(.18,7.2,24),Vector3(6,2,1))
   box("lime",Vector3(0,3.55,12.08*side),Vector3(16,7.2,.18),Vector3(4,2,1))
   for j in 6:
+   if j==0 and gates.has(side):continue
    part("Panel",Vector3(7.97*side,0,10-4*j),-side*PI/2)
   for j in 4:
    part("Panel",Vector3(-6+4*j,0,11.97*side),PI if side>0 else 0)
@@ -151,7 +177,10 @@ func build(data,i):
    var z = data.shelves[j]
    stack(side*4.43,z,j+int(side+1))
    box("dark",Vector3(side*2.7,2.22,z),Vector3(.045,.5,.68))
-   plaque("%02d"%(2*j+(1 if side<0 else 2)),Vector3(side*2.668,2.22,z),-side*PI/2,.005)
+   var n = 2*j+(1 if side<0 else 2)
+   plaque("%02d"%n,Vector3(side*2.668,2.27,z),-side*PI/2,.005)
+   if data.has("aisles") and n<=data.aisles.size():
+    plaque(data.aisles[n-1],Vector3(side*2.668,2.06,z),-side*PI/2,.0023)
  for j in 5:
   var z = 9-5*j
   part("Arc",Vector3(0,0,z))
@@ -196,10 +225,27 @@ func build(data,i):
  make_grid()
  make_white()
  atmosphere()
+ ai = White.new()
+ entity.visible = false
 
-func free_at(p,r=.32):
- if abs(p.x)>7.72-r or abs(p.y)>11.72-r:
+func rooms_label(side):
+ return "←  "+data_ref.get("prev","") if side<0 else data_ref.get("next","")+"  →"
+
+func open_gate(side,instant=false):
+ gate_open[side] = true
+ if side==1 and leaf:
+  if instant:
+   leaf.rotation.y = -1.45
+  else:
+   create_tween().tween_property(leaf,"rotation:y",-1.45,2.2).set_trans(Tween.TRANS_SINE)
+
+func free_at(p,r=.32,through=true):
+ if abs(p.y)>11.72-r:
   return false
+ if abs(p.x)>7.72-r:
+  var side = 1 if p.x>0 else -1
+  if not (through and gate_open[side] and abs(p.y-GATE_Z)<GATE_HALF-r and abs(p.x)<8.6):
+   return false
  for b in blocks:
   if b.grow(r).has_point(p):
    return false
@@ -295,26 +341,50 @@ func atmosphere():
  dust.emission_box_extents = Vector3(7,1.9,12)
  dust.gravity = Vector3(.003,-.012,0)
  dust.position.y = 2.3
+ dust.local_coords = true
  dust.initial_velocity_min = .02
  dust.initial_velocity_max = .09
  add_child(dust)
 
+func tag(words,pos,angle=0.0,size=.0034,depth=0.0):
+ for k in [0,PI]:
+  var t = plaque(words,pos,angle+k,size)
+  t.position += Vector3(sin(angle+k),0,cos(angle+k))*(depth+.012)
+  t.modulate = Color("f3e3bd")
+
+# Étiquette peinte au bas de la façade de la machine (la façade regarde l'axe +z local).
+func reel(p,angle,words):
+ part("Reel",Vector3(p.x,0,p.y),angle)
+ if is_zero_approx(fmod(angle,PI)):block(p.x,p.y,1.49,.85)
+ else:block(p.x,p.y,.85,1.49)
+ tag(words,Vector3(p.x,.42,p.y),angle,.0026,.44)
+
 func dress():
+ if data_ref.has("reel"):
+  var r = data_ref.reel
+  reel(Vector2(r[0],r[1]),r[2],r[3])
  if zone==1:
+  var crates = data_ref.crates
+  var k = 0
   for p in [Vector2(-1.5,5.75),Vector2(.94,.45),Vector2(-1.5,-4.7),Vector2(6.76,-5.7),Vector2(-6.8,4.4)]:
    part("Crate",Vector3(p.x,0,p.y))
    block(p.x,p.y,1.5,1.04)
    if p.x<0:part("Crate",Vector3(p.x,.913,p.y),.04)
+   tag(crates[k],Vector3(p.x,1.74 if p.x<0 else .8,p.y),0,.0028,.53)
+   k += 1
   for s in [-1,1]:
    box("gold",Vector3(s*7.71,2.4,0),Vector3(.028,.057,23.98))
    for z in [4.6,-5.5]:
     plaque("CRUE    —    1964",Vector3(7.68*s,2.7,z),-s*PI/2,.003)
  elif zone==2:
+  var k = 0
   for s in [-1,1]:
    for z in [5.65,-1.9,-9.6]:
     var x = 4.1*s
     part("Reel",Vector3(x,0,z),-s*PI/2)
     block(x,z,.85,1.49)
+    tag(data_ref.reels[k],Vector3(x,.42,z),-s*PI/2,.0026,.44)
+    k += 1
     light(Vector3(x-s*.58,1.45,z),Color("ff361b"),.34,2)
    for z in [6.4,1.1,-3.3,-8.8]:
     var rope = box("dark",Vector3(1.95*s,3.3,z),Vector3(.038,1.9,.05))

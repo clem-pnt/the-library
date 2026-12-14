@@ -10,7 +10,9 @@ var end_id = 0
 var last = -1
 var last_area = -1
 var meters = 0.0
-const ANSWERS = ["472","381","000"]
+const ANSWERS = ["837","381","000"]
+var backtracked = false
+var door_phase = 0
 
 func check(cond,label):
  if not cond:
@@ -47,13 +49,52 @@ func unit():
  g.code = "111"
  g.submit()
  check(g.mode=="code" and g.code=="" and not g.room.opened,"wrong answer")
- g.menu_key(KEY_4)
+ check(not g.room.free_at(Vector2(8.0,10.0)),"side door closed before the cote")
+ g.ai.active = true
+ g.ai.grace = 0
+ g.ai.state = 0
+ g.target = 2
+ g.interact()
+ g.code = "472"
+ g.submit()
+ check(g.ai.state==1 and g.ai.target.distance_to(Vector2(0,-8.9))<.01,"old answer refused, machine alerts the Blanc")
+ g.menu_key(KEY_8)
+ g.menu_key(KEY_3)
  g.menu_key(KEY_7)
- g.menu_key(KEY_2)
  g.menu_key(KEY_ENTER)
  check(g.room.opened and not g.ai.active,"right answer")
+ check(g.room.free_at(Vector2(8.0,10.0)) and g.halls[1].gate_open[-1],"side door open after the cote")
+ check(not g.room.free_at(Vector2(8.0,10.0),.25,false),"the Blanc stays in its room")
+ g.pos = Vector2(8.1,10.0)
+ g.yaw = -PI/2
+ for k in 12:g.walk(.016,Vector2(0,-1),false)
+ check(g.zone==1 and g.pos.x<-7.5 and is_equal_approx(g.level.position.x,-g.SPAN),"walk into the next room")
+ check(g.ai==g.halls[1].ai and g.ai.active,"next room has its own Blanc")
+ g.yaw = PI/2
+ for k in 30:g.walk(.016,Vector2(0,-1),false)
+ check(g.zone==0 and g.room.opened and not g.ai.active,"walk back into a solved room")
+ check(g.save_slot() and g.record.load_slot() and g.record.slot.zone==1,"backtracking keeps the furthest room")
+ g.start(0)
+ g.inventory = [0,1]
+ g.target = 2
+ g.interact()
+ for k in "837":g.menu_key(k.unicode_at(0))
+ g.menu_key(KEY_ENTER)
  g.load_slot()
  check(g.room.opened and not g.ai.active,"restore opened")
+ var words = []
+ for h in g.halls:
+  for c in h.get_children():
+   if c is Label3D:words.append(c.text)
+ for w in ["07","VERRERIE","08","FORÊTS","03","MARINE","SECTEUR 8\nPONT","SECTEUR 3\nGARE","SECTEUR 1\nQUAI","BOBINE 1\nLES AULNES\n1 VOIX  ·  RAYÉE","BOBINE 7\nL’ÉCLUSE\n2 VOIX  ·  RAYÉES"]:
+  check(w in words,"clue in the world: "+w.replace("\n"," / "))
+ var voices = 0
+ var reels = {}
+ for w in words:
+  if w.begins_with("BOBINE") and not reels.has(w):
+   reels[w] = true
+   voices += int(w.get_slice("\n",2))
+ check(voices==9 and reels.size()==8,"the eight reels hold nine voices")
  for i in 3:
   g.start(i)
   for j in 3:
@@ -148,7 +189,9 @@ func tick(dt):
   "title":
    print("Title -> play ",end_id)
    g.confirm()
-  "walk":navigate(dt)
+  "walk":
+   if g.room.opened and g.zone<2 or door_phase>0:through_door(dt)
+   else:navigate(dt)
   "code":
    check(g.inventory.size()==2*g.zone+2,"both cards found")
    for k in ANSWERS[g.zone]:g.menu_key(k.unicode_at(0))
@@ -210,6 +253,48 @@ func navigate(dt):
    break
  var old = g.pos
  g.walk(dt,g.pos.direction_to(next).rotated(g.yaw),true)
+ meters += old.distance_to(g.pos)
+ if not g.room.free_at(g.pos,.319):check(false,"escaped floor")
+
+# Traverser la porte latérale droite (et, une fois, revenir en arrière pour vérifier la continuité).
+func through_door(dt):
+ var start_zone = g.zone
+ if door_phase==0:
+  route = g.room.route(g.pos,Vector2(6.9,10.0))
+  if not check(route.size()>1,"path to side door"):return
+  door_phase = 1
+  last = -1
+ if door_phase==1:
+  if g.pos.distance_to(Vector2(6.9,10.0))>.3 and route.size()>0:
+   walk_route(dt)
+   return
+  door_phase = 2
+ var goal = 1 if door_phase==2 else -1
+ g.yaw = -PI/2*goal
+ var old_zone = g.zone
+ var old = g.pos
+ g.walk(dt,Vector2(0,-1),false)
+ meters += minf(old.distance_to(g.pos),1)
+ if g.zone!=old_zone:
+  print("  door ",old_zone," -> ",g.zone," at ",g.pos)
+  if door_phase==2 and not backtracked and g.zone==1:
+   backtracked = true
+   door_phase = 3
+   return
+  if door_phase==3:
+   check(g.zone==0 and g.room.opened and not g.ai.active,"backtrack to solved room")
+   door_phase = 2
+   return
+  door_phase = 0
+  last = -1
+
+func walk_route(dt):
+ while route.size()>1 and g.pos.distance_to(route[0])<.21:route.remove_at(0)
+ var next = route[0]
+ var delta_pos = next-g.pos
+ g.yaw = atan2(-delta_pos.x,-delta_pos.y)
+ var old = g.pos
+ g.walk(dt,Vector2(0,-1),false)
  meters += old.distance_to(g.pos)
  if not g.room.free_at(g.pos,.319):check(false,"escaped floor")
 

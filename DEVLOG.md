@@ -19,3 +19,6 @@ Le premier parcours d’événements clavier s’est arrêté sur une colonne. L
 
 ## 07 • Livraison
 Les deux programmes exportés ont parcouru les deux branches avec et sans affichage. Capture finale de 70 secondes en H.264 stéréo, contrôlée par décodage, planche de vues et mesures par plan. Mix relevé de 3 dB. Documentation, licences et preuves intégrées aux distributions. Les fichiers de diffusion sont reconstruits dans dist/ et restent hors Git. Les limites matérielles, le périmètre et les diagnostics externes figurent dans KNOWN_ISSUES.md.
+
+## 08 • Niveau continu et énigmes (branche `niveau-continu-et-enigmes`)
+Reprise par Claude. Les trois salles sont construites ensemble et reliées par des portes latérales : la cote juste ouvre la porte, on revient librement en arrière, chaque salle garde son Blanc. Les énigmes ne s’énoncent plus elles-mêmes : la cote I croise une fiche avec les plaques des allées et l’ordre du récit (837), la cote II demande de déduire des heures et de lire les secteurs sur les caisses (381), la cote III impose de compter huit bobines dont deux cachées dans les salles précédentes (000). Une cote fausse attire le Blanc. 57 assertions, deux parcours avec aller-retour, rendu OpenGL vérifié. Prochaine étape : passe graphique et paquets de distribution.

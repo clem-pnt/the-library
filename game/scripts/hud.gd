@@ -126,7 +126,7 @@ func _draw():
    center(titles[g.mode],87,46,SERIF)
    rule(307,114,666)
    if g.mode=="dossier":
-    center(g.data.title+"   /   "+("Rejoignez le pupitre" if g.room.opened else "Deux fiches, puis la cote sous l’horloge"),160,20,SANS,GOLD)
+    center(g.data.title+"   /   "+(("Porte de droite ouverte" if g.zone<2 else "Rejoignez le pupitre") if g.room.opened else "Deux fiches, puis la cote sous l’horloge"),160,20,SANS,GOLD)
     if g.inventory.is_empty():center("Les lampes vertes signalent les fiches.",219,23,SANS)
     list_rows(309,245,662,47)
    elif g.mode=="pause":

@@ -6,6 +6,12 @@ const Mixer = preload("mixer.gd")
 var rooms = JSON.parse_string(FileAccess.get_file_as_string("res://data/rooms.json"))
 var room
 var ai
+# Les trois salles existent en même temps, côte à côte : un seul bâtiment continu.
+const SPAN = 16.4
+var level = Node3D.new()
+var halls = []
+var world_env = WorldEnvironment.new()
+var reached = 0
 var hud
 var mixer
 var cam = Camera3D.new()
@@ -61,6 +67,8 @@ func _ready():
  var calibrated = record.load_options() and not auto_mode
  record.load_slot()
  options = record.options if not auto_mode else record.defaults()
+ add_child(level)
+ add_child(world_env)
  add_child(cam)
  cam.fov = 70
  cam.near = .055
@@ -97,32 +105,82 @@ func _ready():
   tour = load("res://scripts/tour.gd").new()
   tour.g = self
 
+func build_level():
+ for h in halls:h.free()
+ halls.clear()
+ for j in rooms.size():
+  var h = Room.new()
+  level.add_child(h)
+  var sides = []
+  if j>0:sides.append(-1)
+  if j<rooms.size()-1:sides.append(1)
+  h.build(rooms[j],j,sides)
+  h.position.x = j*SPAN
+  for k in 2:
+   h.cards[k].visible = (j*2+k) not in inventory
+  halls.append(h)
+
+# Résoudre une salle ouvre la porte vers la suivante et éteint son Blanc.
+func solve(j,instant=false):
+ halls[j].opened = true
+ halls[j].ai.active = false
+ halls[j].entity.visible = false
+ if j<halls.size()-1:
+  halls[j].open_gate(1,instant)
+  halls[j+1].open_gate(-1,instant)
+
+# Changer de salle sans chargement : le niveau glisse pour que la salle courante reste à l'origine.
+func enter(i,at):
+ zone = i
+ reached = maxi(reached,i)
+ room = halls[i]
+ data = rooms[i]
+ ai = room.ai
+ pos = at
+ level.position.x = -i*SPAN
+ cull()
+ world_env.environment = room.env
+ mixer.reverb.room_size = data.echo
+ mixer.quiet = room.opened
+ if not room.opened and (i>0 or inventory.size()>0):
+  ai.active = true
+ room.entity.visible = ai.active
+ if not room.visited:
+  room.visited = true
+  if i>0 and not room.opened:caption(data.title+"   —   "+("tapis, lampe éteinte" if i==1 else "le Blanc rôde"),3)
+
+# Une salle voisine n'est dessinée que si sa porte est ouverte et qu'on se trouve dans la moitié proche de cette porte.
+func cull():
+ for j in halls.size():
+  var side = signi(j-zone)
+  halls[j].visible = j==zone or (abs(j-zone)==1 and room.gate_open[side] and pos.y>1.5)
+
 func start(i):
  if examined:
   examined.free()
- if room:
-  room.free()
- zone = i
- data = rooms[i]
- room = Room.new()
- add_child(room)
- room.build(data,i)
- mixer.reverb.room_size = data.echo
- mixer.quiet = false
+  examined = null
+ build_level()
+ for j in i:solve(j,true)
+ reached = i
+ enter(i,Vector2(0,10.48))
  examined = room.kit.get_node("File").duplicate()
  cam.add_child(examined)
  examined.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  examined.visible = false
- ai = White.new()
- ai.active = i>0 or inventory.size()>0
+ respawn()
+
+# Retour à l'entrée de la salle courante, pièces conservées (après une capture ou un chargement).
+func respawn():
+ var fresh = room.ai.active
+ room.ai = White.new()
+ ai = room.ai
+ ai.active = fresh
  room.entity.visible = ai.active
  pos = Vector2(0,10.48)
  yaw = 0
  pitch = -.06
  elapsed = 0
  motion = Vector2.ZERO
- for j in 2:
-  room.cards[j].visible = (i*2+j) not in inventory
  step = 0
  height = 1.64
  lit = true
@@ -154,7 +212,7 @@ func aim():
   if delta_pos.length()<2.55 and delta_pos.normalized().dot(-cam.basis.z)>.76:
    target = j
    var word = "Examiner la fiche" if j<2 else "Saisir une cote"
-   if j==2 and room.opened:word = "Salle suivante" if zone<2 else "Ouvrir le registre"
+   if j==2 and room.opened:word = "Cote validée" if zone<2 else "Ouvrir le registre"
    prompt = ("[ A ]" if controller else "[ "+key_label("Interagir")+" ]")+"   "+word
    break
 
@@ -183,25 +241,26 @@ func interact():
   digit = 0
   show_mode("code")
  elif zone<2:
-  transition(false)
+  caption("La porte de droite est ouverte, près de l’entrée : "+rooms[zone+1].title+".",4)
  else:
   show_mode("reveal")
 
 func submit():
  if code==data.answer:
-  room.opened = true
-  room.entity.visible = false
-  ai.active = false
+  solve(zone)
   mixer.quiet = true
   mixer.play("bell")
   mixer.play("voice"+str(zone))
-  caption(data.announcement,6)
+  caption(data.announcement+("   La porte de droite s’ouvre." if zone<2 else ""),6)
   save_slot()
   show_mode("walk")
  else:
-  message = "Cote inconnue"
+  message = "Cote inconnue. La machine a sonné."
   mixer.play("knock")
+  mixer.play("knock",-4,Vector3(0,1,-10.37),.8)
   code = ""
+  if ai.active and ai.state!=White.CHASE:
+   ai.change(White.INVESTIGATE,Vector2(0,-8.9))
 
 func walk(dt,v,run):
  elapsed += dt
@@ -218,6 +277,15 @@ func walk(dt,v,run):
   var rug = abs(pos.x)<1.55
   mixer.play("wool" if rug else ("tile" if zone==1 else "wood"),-20 if crouch else (-7 if run else -12),null,randf_range(.89,1.09))
   noise = (1.2 if crouch else (13.0 if run else 5.2))*(.48 if rug else 1.0)
+ if pos.x>8.2 and zone<halls.size()-1:
+  enter(zone+1,pos-Vector2(SPAN,0))
+  save_slot()
+  update_cam(dt)
+  return
+ if pos.x< -8.2 and zone>0:
+  enter(zone-1,pos+Vector2(SPAN,0))
+  update_cam(dt)
+  return
  if floori(elapsed/10)>floori((elapsed-dt)/10) and not room.opened:
   mixer.play("creak",-10,Vector3(4*cos(elapsed),1,pos.y-2))
  var before = ai.state
@@ -238,6 +306,7 @@ func walk(dt,v,run):
   var side = (ai.pos-pos).rotated(yaw)
   danger = "Froissement  /  "+("à droite" if side.x>1 else ("à gauche" if side.x< -1 else ("devant" if side.y<0 else "derrière")))
   if ai.state==White.CHASE:danger = "Poursuite  /  "+danger.get_slice("  /  ",1)
+ cull()
  var monster = room.entity
  monster.position = Vector3(ai.pos.x,0,ai.pos.y)
  monster.rotation.y = atan2(pos.x-ai.pos.x,pos.y-ai.pos.y)
@@ -275,8 +344,9 @@ func apply():
   if full!=options.full:
    DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if options.full else DisplayServer.WINDOW_MODE_WINDOWED)
 
+# On sauvegarde la salle la plus avancée atteinte : revenir en arrière ne fait pas perdre la progression.
 func save_slot():
- if not record.save(zone,inventory,room.opened):
+ if not record.save(reached,inventory,halls[reached].opened):
   caption("Écriture du dossier impossible.")
   return false
  return true
@@ -288,11 +358,9 @@ func load_slot():
  inventory = record.slot.inventory.duplicate()
  start(record.slot.zone)
  if record.slot.opened:
-  room.opened = true
-  ai.active = false
-  room.entity.visible = false
+  solve(zone,true)
   mixer.quiet = true
-  caption("Cote validée. Rejoignez le pupitre sous l’horloge.",5)
+  caption("Cote validée. La porte de droite est ouverte." if zone<2 else "Cote validée. Rejoignez le pupitre sous l’horloge.",5)
 
 func transition(caught):
  retry = caught
@@ -529,7 +597,7 @@ func _physics_process(dt):
  elif mode=="loading":
   wait -= dt
   if wait<=0:
-   start(zone if retry else zone+1)
+   respawn()
    save_slot()
  elif mode=="read":
   examine(Vector2(axis(JOY_AXIS_RIGHT_X)+int(Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_LEFT)),axis(JOY_AXIS_RIGHT_Y))*dt*2)

@@ -41,3 +41,18 @@ La cible de 60 images/s est hors de portée de ce rendu logiciel. Le test ne mes
 - Les deux exécutions graphiques sur les derniers exports se terminent avec le code 0 et les marqueurs des deux fins. Le message WinRT sous Wine ne bloque pas la traversée. Aucun plantage, blocage ou erreur de script observé sur ces scénarios.
 
 Les tests ne couvrent pas Windows natif, le rendu sur GPU dédié, un périphérique physique de jeu, l’écoute sur casque ou un premier parcours par une personne extérieure.
+
+## Branche niveau-continu-et-enigmes (14 décembre 2026)
+
+Mêmes outils (Godot 4.8 stable `6b1d9928d`), sur les sources uniquement. Les exports n’ont pas été refaits sur cette branche.
+
+| Exécution | Résultat |
+| --- | --- |
+| Suite de systèmes | [57/57](proofs/source-suite.txt) (37 d’origine + 20 nouvelles) |
+| Traversées sans affichage | [2/2](proofs/source-bot.txt), 6 653 pas physiques, 355 m, 4 captures, dont un aller-retour par la porte |
+| Traversées avec rendu OpenGL (llvmpipe, Xvfb, 768 × 432) | [2/2](proofs/graphics-source.txt) |
+| Recette d’entrée | [PASS](proofs/input.txt) |
+
+Nouvelles vérifications : porte fermée avant la cote ; ancienne cote refusée et Blanc envoyé au pupitre ; porte ouverte après la cote dans les deux salles ; le Blanc ne franchit pas la porte ; passage dans la salle suivante et son propre Blanc ; retour dans une salle résolue ; sauvegarde de la salle la plus avancée ; présence dans le décor de chaque indice nécessaire (plaques, caisses, bobines) ; les huit bobines totalisent neuf voix.
+
+Mesure llvmpipe à 960 × 540 (outil `--bench` d’origine), avant → après : Prêts 6,84 → 6,51 i/s, Dépôt 6,96 → 6,54, Réserve 6,46 → 6,28. Revue des indices dans le décor : `tests/review_shots.gd` (plaques lisibles, étiquettes des caisses déplacées au-dessus des fiches collées, étiquettes des bobines déplacées sur la façade des machines).
