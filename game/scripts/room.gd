@@ -27,6 +27,11 @@ var visited = false
 var leaf = null
 var high = RenderingServer.get_current_rendering_method()=="forward_plus"
 
+static var images={}
+func texture(path):
+ if not images.has(path):images[path]=load(path)
+ return images[path]
+
 func material(key):
  if mats.has(key):
   return mats[key]
@@ -35,22 +40,22 @@ func material(key):
  if colors.has(key):
   m.albedo_color = Color(colors[key])
  else:
-  m.albedo_texture = load("res://art/"+key+".png")
+  m.albedo_texture = texture("res://art/"+key+".png")
   m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
  m.roughness = 0.74
  var finish="marble" if key=="stone" else key
  if finish in ["oak","marble","paper","card","tiles","parquet","red","blue","runner"]:
   var base="res://art/"+finish
   if finish in ["red","blue","runner"]:
-   m.albedo_texture=load(base+"_worn.png")
+   m.albedo_texture=texture(base+"_worn.png")
   elif finish in ["marble","paper"]:
-   m.albedo_texture=load(base+".png")
+   m.albedo_texture=texture(base+".png")
    m.albedo_color=Color.WHITE
   if high:
    m.normal_enabled=true
-   m.normal_texture=load(base+"_n.png")
+   m.normal_texture=texture(base+"_n.png")
    m.normal_scale=.72
-   m.roughness_texture=load(base+"_orm.png")
+   m.roughness_texture=texture(base+"_orm.png")
    m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN
    m.roughness=1
    m.ao_enabled=true
@@ -130,7 +135,6 @@ func stack(x,z,index,angle=0.0):
  occ.rotation.y = angle
  add_child(occ)
  var near = part("Shelf"+str(index%3),pos,angle)
- var far = part("Shelf3",pos,angle)
  # Offset by complete bindings in the 20 x 5 atlas. Each shelf uses another run.
  for surface in near.mesh.get_surface_count():
   if near.mesh.surface_get_material(surface).resource_name=="spines":
@@ -139,8 +143,6 @@ func stack(x,z,index,angle=0.0):
    leather.uv1_offset=Vector3((serial*7%20)*.05,(serial*3%5)*.2,0)
    leather.albedo_color=Color.from_hsv(.065+.08*sin(serial),.12,.87+.11*cos(serial))
    near.set_surface_override_material(surface,leather)
- near.visibility_range_end = 10.0
- far.visibility_range_begin = 10.0
  if angle == 0:
   block(x,z,3.35,1.02)
  else:
@@ -225,6 +227,10 @@ func build(data,i,sides=[]):
   for j in data.shelves.size():
    var z = data.shelves[j]
    stack(side*4.43,z,j+int(side+1))
+   if zone==0:
+    for k in range(2+j):
+     box("leather" if k%2 else "oak",Vector3(side*3.13,3.23+.067*k,z),Vector3(.33,.065,.431)).rotation.y=.19*sin(k+j)
+     box("paper",Vector3(side*3.114,3.23+.067*k,z),Vector3(.336,.045,.408)).rotation.y=.19*sin(k+j)
    var n=2*j+(0 if side<0 else 1)
    # Two shelves line up with a column. Mount these plaques on the inward face.
    var pier = zone==2 and j==1
@@ -258,6 +264,7 @@ func build(data,i,sides=[]):
  for j in 3:
   var p = Vector3(0,0,-10.37) if j==2 else Vector3(-6.34 if j==0 else 6.34,0,data.tables[j])
   part("Desk",p)
+  desktop(p,j)
   block(p.x,p.z,2.12,1.16)
   part("Lamp",p+Vector3(-.72,1.075,0))
   aura(p+Vector3(-.72,1.49,0),Color(.32,1,.69,.56),2.3)
@@ -411,7 +418,7 @@ func signboard(id,words,pos,angle,w):
  var quad=QuadMesh.new()
  quad.size=Vector2(w,w*.5)
  var m=StandardMaterial3D.new()
- m.albedo_texture=load("res://art/signs/"+id+".jpg")
+ m.albedo_texture=texture("res://art/signs/"+id+".jpg")
  m.emission_enabled=true
  m.emission_texture=m.albedo_texture
  m.emission=Color.BLACK
@@ -452,6 +459,11 @@ func dress():
   for p in [Vector2(-1.5,5.75),Vector2(.94,.45),Vector2(-1.5,-4.7),Vector2(6.76,-5.7),Vector2(-6.8,4.4)]:
    part("Crate",Vector3(p.x,0,p.y))
    block(p.x,p.y,1.5,1.04)
+   # Two lengths of tarred packing strap over each shipment.
+   for edge in [-.48,.48]:
+    var height=1.84 if p.x<0 else .922
+    box("leather",Vector3(p.x+edge,height,p.y),Vector3(.048,.019,1.033))
+    box("gold",Vector3(p.x+edge,height+.018,p.y+.13),Vector3(.069,.024,.083))
    if p.x<0:part("Crate",Vector3(p.x,.913,p.y),.04)
    tag(crates[k],Vector3(p.x,1.45 if p.x<0 else .54,p.y),0,.555)
    k += 1
@@ -467,6 +479,9 @@ func dress():
     part("Reel",Vector3(x,0,z),-s*PI/2)
     block(x,z,.85,1.49)
     tag(data_ref.reels[k],Vector3(x,.54,z),-s*PI/2,.48)
+    for j in 3:
+     box("leather",Vector3(x,1.74+.056*j,z-.34),Vector3(.42,.053,.44)).rotation.y=.14*j
+     box("paper",Vector3(x-.208*s,1.74+.056*j,z-.34),Vector3(.009,.028,.17))
     k += 1
     light(Vector3(x-s*.58,1.45,z),Color("ff361b"),.34,2)
    for z in [6.4,1.1,-3.3,-8.8]:
@@ -566,3 +581,25 @@ func aura_on_white(parent):
  spill.light_color=Color("82ddff")
  spill.omni_range=1.6
  spill.light_energy=1.7
+
+func desktop(p,index):
+ # Numbered workstations share a brass-bound desk tray.
+ var corner=p+Vector3(.72,1.1,-.306)
+ box("oak",corner,Vector3(.47,.042,.223))
+ for k in [-1,1]:
+  box("gold",corner+Vector3(.221*k,.029,0),Vector3(.017,.068,.228))
+ for k in range(3+index):
+  var pad=corner+Vector3(-.16+k*.064,0,0)
+  var h=.23+.055*sin(k+index)
+  if zone==0:
+   box("leather",pad+Vector3(0,h/2+.021,0),Vector3(.055,h,.174))
+   box("gold",pad+Vector3(0,h-.02,.088),Vector3(.052,.017,.007))
+  elif zone==1:
+   box("stone",pad+Vector3(0,.044,0),Vector3(.057,.041,.197))
+   box("gold",pad+Vector3(0,.074,0),Vector3(.031,.024,.051))
+  else:
+   box("dark",pad+Vector3(0,.098,0),Vector3(.05,.15,.167))
+   box("paper",pad+Vector3(0,.107,.085),Vector3(.036,.105,.006))
+ var pen=p+Vector3(.64,1.122,.05)
+ box("dark",pen,Vector3(.021,.017,.246)).rotation.y=.62
+ box("gold",pen+Vector3(.05,0,.07),Vector3(.022,.021,.036)).rotation.y=.62

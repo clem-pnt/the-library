@@ -37,3 +37,6 @@ Le vantail coulisse dans la paroi. Les deux appliques soulignent l’arche. Apr�
 
 ## 13 • Le Blanc froisse son reflet
 83 feuillets, deux sources froides et des stries mobiles. La réfraction se concentre sur le Blanc en vue directe à moins de six mètres. Sur blanc.jpg le contour se brise et le texte reste stable à distance. Son sans écrêtage. 57/57, 2/2.
+
+## 14 • Rayonnages continus et objets de travail
+Les volumes complets restent visibles au-delà de dix mètres. Les bureaux reçoivent livres, plumiers, poids et bandes selon leur usage. Nouvelle cuisson des trois volumes. Pas de saut de géométrie repéré dans details, les deux portes restent libres. 57/57, 2/2. Le plus bas relevé en Compatibilité à 960 × 540 est 9,43 i/s.
