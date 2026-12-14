@@ -86,6 +86,7 @@ func unit():
  for h in g.halls:
   for c in h.get_children():
    if c is Label3D:words.append(c.text)
+   if c is MeshInstance3D and c.visible and c.mesh is QuadMesh and c.has_meta("inscription") and c.material_override.albedo_texture:words.append_array(c.get_meta("inscription"))
  for w in ["07","VERRERIE","08","FORÊTS","03","MARINE","SECTEUR 8\nPONT","SECTEUR 3\nGARE","SECTEUR 1\nQUAI","BOBINE 1\nLES AULNES\n1 VOIX  ·  RAYÉE","BOBINE 7\nL’ÉCLUSE\n2 VOIX  ·  RAYÉES"]:
   check(w in words,"clue in the world: "+w.replace("\n"," / "))
  var voices = 0

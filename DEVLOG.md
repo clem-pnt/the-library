@@ -31,3 +31,6 @@ Essais SDFGI et VoxelGI, 902 et 526 ms de calcul graphique par image de revue su
 
 ## 11 • Relief, usure et patines
 Les cartes de normales et de rugosité cassent les reflets du parquet et du carrelage. Dans matieres.jpg la porte latérale et les caractères en bout de travée restent à reprendre. Son sans écrêtage, 57/57 et 2/2.
+
+## 12 • Seuils et inscriptions du fonds
+Le vantail coulisse dans la paroi. Les deux appliques soulignent l’arche. Après correction de l’émission excessive, je lis les 37 inscriptions de face à deux mètres. Les deux plaques cachées passent sur le pilier. Le bot interroge le texte associé aux surfaces texturées, mêmes assertions. Portes et réverbération contrôlées par film et niveaux. 57/57, 2/2.

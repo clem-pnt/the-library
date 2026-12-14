@@ -29,17 +29,17 @@ func run():
   for i in 24:
    var z=floori(i/8.0)
    var s=1 if i%2 else -1
-   await label_at(z,Vector3(s*2.668,2.22,g.rooms[z].shelves[(i%8)>>1]),Vector3.LEFT*s,i)
+   await label_at(z,Vector3(s*(2.163 if i in [18,19] else 2.643),2.22,4 if i in [18,19] else g.rooms[z].shelves[(i%8)>>1]),Vector3.LEFT*s,i)
   var j=24
   for p in [Vector2(-1.5,5.75),Vector2(.94,.45),Vector2(-1.5,-4.7),Vector2(6.76,-5.7),Vector2(-6.8,4.4)]:
-   await label_at(1,Vector3(p.x,1.67 if p.x<0 else .76,p.y+.54),Vector3.BACK,j)
+   await label_at(1,Vector3(p.x,1.45 if p.x<0 else .54,p.y+.574),Vector3.BACK,j)
    j+=1
   for i in 2:
-   await label_at(i,Vector3(6.3 if i==0 else -6.3,.52,-10.15),Vector3.BACK,j)
+   await label_at(i,Vector3(6.3 if i==0 else -6.3,.54,-10.101),Vector3.BACK,j)
    j+=1
   for s in [-1,1]:
    for z in [5.65,-1.9,-9.6]:
-    await label_at(2,Vector3(3.65*s,.52,z),Vector3.LEFT*s,j)
+    await label_at(2,Vector3(3.601*s,.54,z),Vector3.LEFT*s,j)
     j+=1
   g.finish()
   return

@@ -203,9 +203,7 @@ func build(data,i,sides=[]):
    box("lime",Vector3(8.08*side,3.55,(a-12)/2),Vector3(.18,7.2,a+12),Vector3(5,2,1))
    box("lime",Vector3(8.08*side,3.55,(b+12)/2),Vector3(.18,7.2,12-b),Vector3(.5,2,1))
    box("lime",Vector3(8.08*side,5.1,GATE_Z),Vector3(.18,4.2,2*GATE_HALF),Vector3(.5,1,1))
-   box("oak",Vector3(8.0*side,3.08,GATE_Z),Vector3(.34,.16,2*GATE_HALF+.3))
-   for e in [-1,1]:box("oak",Vector3(8.0*side,1.5,GATE_Z+e*(GATE_HALF+.07)),Vector3(.34,3.0,.14))
-   plaque(rooms_label(side),Vector3(7.88*side,3.4,GATE_Z),-side*PI/2,.0032)
+   gate_frame(side)
    if side==1:
     leaf = Node3D.new()
     add_child(leaf)
@@ -227,11 +225,16 @@ func build(data,i,sides=[]):
   for j in data.shelves.size():
    var z = data.shelves[j]
    stack(side*4.43,z,j+int(side+1))
-   box("dark",Vector3(side*2.7,2.22,z),Vector3(.045,.5,.68))
-   var n = 2*j+(1 if side<0 else 2)
-   plaque("%02d"%n,Vector3(side*2.668,2.27,z),-side*PI/2,.005)
-   if data.has("aisles") and n<=data.aisles.size():
-    plaque(data.aisles[n-1],Vector3(side*2.668,2.06,z),-side*PI/2,.0023)
+   var n=2*j+(0 if side<0 else 1)
+   # Two shelves line up with a column. Mount these plaques on the inward face.
+   var pier = zone==2 and j==1
+   var x = 2.19 if pier else 2.67
+   var depth_z = 4 if pier else z
+   if n<data.aisles.size():
+    var text = ["%02d"%(n+1),data.aisles[n]]
+    box("gold",Vector3(side*x,2.22,depth_z),Vector3(.048,.443,.858))
+    signboard("a%d_%d"%[zone,n],text,Vector3(side*(x-.027),2.22,depth_z),-side*PI/2,.84)
+   else:plaque("%02d"%(n+1),Vector3(side*x,2.22,z),-side*PI/2,.004)
  for j in 5:
   var z = 9-5*j
   part("Arc",Vector3(0,0,z))
@@ -287,9 +290,9 @@ func open_gate(side,instant=false):
  gate_open[side] = true
  if side==1 and leaf:
   if instant:
-   leaf.rotation.y = -1.45
+   leaf.position.z=GATE_Z-GATE_HALF*3.1
   else:
-   create_tween().tween_property(leaf,"rotation:y",-1.45,2.2).set_trans(Tween.TRANS_SINE)
+   create_tween().tween_property(leaf,"position:z",GATE_Z-GATE_HALF*3.1,1.35).set_trans(Tween.TRANS_SINE)
 
 func free_at(p,r=.32,through=true):
  if abs(p.y)>11.72-r:
@@ -398,18 +401,41 @@ func atmosphere():
  dust.initial_velocity_max = .09
  add_child(dust)
 
-func tag(words,pos,angle=0.0,size=.0034,depth=0.0):
+func signboard(id,words,pos,angle,w):
+ var plane=MeshInstance3D.new()
+ var quad=QuadMesh.new()
+ quad.size=Vector2(w,w*.5)
+ var m=StandardMaterial3D.new()
+ m.albedo_texture=load("res://art/signs/"+id+".jpg")
+ m.emission_enabled=true
+ m.emission_texture=m.albedo_texture
+ m.emission=Color.BLACK
+ m.emission_energy_multiplier=.59 if high else .68
+ m.albedo_color=Color(.44,.44,.44)
+ m.roughness=.38 if id.begins_with("a") else .83
+ plane.mesh=quad
+ plane.material_override=m
+ plane.set_meta("inscription",words)
+ plane.position=pos
+ plane.rotation.y=angle
+ plane.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ add_child(plane)
+
+func tag(words,pos,angle=0.0,depth=.46):
+ var crate=words.begins_with("SECTEUR")
+ var key="c%d"%data_ref.crates.find(words) if crate else "r"+words[7]
  for k in [0,PI]:
-  var t = plaque(words,pos,angle+k,size)
-  t.position += Vector3(sin(angle+k),0,cos(angle+k))*(depth+.012)
-  t.modulate = Color("f3e3bd")
+  var normal=Vector3(sin(angle+k),0,cos(angle+k))
+  var at=pos+normal*depth
+  box("oak" if crate else "gold",at,Vector3(.96,.49,.032)).rotation.y=angle
+  signboard(key,[words],at+normal*.019,angle+k,.924)
 
 # Étiquette peinte au bas de la façade de la machine (la façade regarde l'axe +z local).
 func reel(p,angle,words):
  part("Reel",Vector3(p.x,0,p.y),angle)
  if is_zero_approx(fmod(angle,PI)):block(p.x,p.y,1.49,.85)
  else:block(p.x,p.y,.85,1.49)
- tag(words,Vector3(p.x,.42,p.y),angle,.0026,.44)
+ tag(words,Vector3(p.x,.54,p.y),angle,.48)
 
 func dress():
  if data_ref.has("reel"):
@@ -422,7 +448,7 @@ func dress():
    part("Crate",Vector3(p.x,0,p.y))
    block(p.x,p.y,1.5,1.04)
    if p.x<0:part("Crate",Vector3(p.x,.913,p.y),.04)
-   tag(crates[k],Vector3(p.x,1.74 if p.x<0 else .8,p.y),0,.0028,.53)
+   tag(crates[k],Vector3(p.x,1.45 if p.x<0 else .54,p.y),0,.555)
    k += 1
   for s in [-1,1]:
    box("gold",Vector3(s*7.71,2.4,0),Vector3(.028,.057,23.98))
@@ -435,7 +461,7 @@ func dress():
     var x = 4.1*s
     part("Reel",Vector3(x,0,z),-s*PI/2)
     block(x,z,.85,1.49)
-    tag(data_ref.reels[k],Vector3(x,.42,z),-s*PI/2,.0026,.44)
+    tag(data_ref.reels[k],Vector3(x,.54,z),-s*PI/2,.48)
     k += 1
     light(Vector3(x-s*.58,1.45,z),Color("ff361b"),.34,2)
    for z in [6.4,1.1,-3.3,-8.8]:
@@ -497,3 +523,33 @@ func clerestory():
   shaft.spot_angle = 19
   shaft.spot_angle_attenuation = .68
   shaft.shadow_enabled = high
+
+func gate_frame(side):
+ var frame=Node3D.new()
+ add_child(frame)
+ frame.position=Vector3(7.92*side,0,10)
+ frame.rotation.y=-side*PI/2
+ for e in [-1,1]:
+  for trim in [[1.14,.28,2.28,"stone",.24],[.18,.39,.36,"oak",.32],[2.25,.4,.14,"gold",.32],[1.3,.03,1.86,"gold",.252]]:
+   box(trim[3],Vector3(e*1.25,trim[0],0),Vector3(trim[1],trim[2],trim[4]),Vector3.ONE,frame)
+  box("gold",Vector3(e*1.25,1.92,.17),Vector3(.138,.52,.136),Vector3.ONE,frame)
+  box("light",Vector3(e*1.25,1.91,.191),Vector3(.14,.37,.144),Vector3.ONE,frame)
+  var p=frame.position+Vector3(-side*.38,1.9,side*e*1.25)
+  aura(p,Color(1,.65,.26,.61),1.85)
+  # Added directly so the four lamps indexed by the threat stay in order.
+  var l=OmniLight3D.new()
+  add_child(l)
+  l.position=p
+  l.light_color=Color("ffb564")
+  l.light_energy=.86
+  l.omni_range=2.65
+ for j in 23:
+  var a=PI*(j+.5)/23
+  var v=Vector3(cos(a),sin(a),0)
+  var tile=box("gold" if j==11 else "oak",Vector3(0,2.32,0)+v*1.235,Vector3(.296,.18,.27),Vector3.ONE,frame)
+  tile.rotation.z=a
+  var bead=box("gold",Vector3(0,2.32,0)+v*1.119,Vector3(.032,.16,.286),Vector3.ONE,frame)
+  bead.rotation.z=a
+ box("dark",Vector3(0,3.2,.15),Vector3(2.23,.33,.06),Vector3.ONE,frame)
+ plaque(rooms_label(side),Vector3(7.726*side,3.2,10),-side*PI/2,.0028)
+ box("stone",Vector3(0,-.045,0),Vector3(2.24,.095,.55),Vector3.ONE,frame)
