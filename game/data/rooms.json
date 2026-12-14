@@ -1,0 +1,11 @@
+[
+  {
+    "title":"Les Prêts", "number":"I", "carpet":"runner", "light":"ffb86f", "haze":"233838", "echo":0.4,
+    "shelves":[6,1,-4,-9], "tables":[3.5,-6.5],
+    "answer":"472","announcement":"Service des retours. Neuf foyers en attente.",
+    "files":[
+      ["Règlement des prêts","15 novembre 1994   /   Poste de nuit","Un prêt est échu depuis trente ans. Avant de le rendre, vérifiez les trois salles du fonds de Sorne.\n\nIci, chaque maison porte un chiffre. Classez les maisons par ordre alphabétique, puis tapez leurs chiffres dans cet ordre sur le pupitre, sous l’horloge.\n\nÀ la première fiche levée, le Blanc se met en marche. Tapis, lampe éteinte, profil bas. Gardez du bois entre lui et vous."],
+      ["Les maisons de la rive","15 novembre 1964   /   Fiche des clés","Verrière     —     2\nAulnes       —     4\nMôle           —     7\n\nLes camionnettes ont pris les gens avant l’aube. Pour obtenir une chambre en ville haute, chaque famille devait dire le nom de sa maison dans le micro.\n\nCe soir, l’eau passe au-dessus des toits. J’ai encore les clés.     J. V."]
+    ]
+  }
+]
