@@ -1,0 +1,27 @@
+0254:fixme:win:DisableProcessWindowsGhosting : stub
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+0254:fixme:powermgnt:PowerCreateRequest (00007FFFFE8FD080): stub
+0254:fixme:powermgnt:PowerSetRequest (0000000000000108, 1): stub
+0254:fixme:powermgnt:PowerSetRequest (0000000000000108, 0): stub
+0254:fixme:shcore:SetCurrentProcessExplicitAppUserModelID L"Godot.LaPartDuSilence.1.1.0": stub
+0254:fixme:dwmapi:DwmSetWindowAttribute (0000000000040058, 21, 00007FFFFE8FC390, 4) stub
+0254:fixme:win:RegisterTouchWindow hwnd 0000000000040058, flags 0 stub!
+0254:fixme:shell:SHGetPropertyStoreForWindow (0000000000040058 0000000145C5D530 00007FFFFE8FCFE0) stub!
+0254:fixme:shell:window_prop_store_SetValue 00007FFFFF01F520, {{9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3},5}, 00007FFFFE8FD010
+0254:fixme:setupapi:CM_Get_Device_Interface_List_SizeW 00007FFFFE8FCD20 00007FFFFE8FCD40 (null) 0x00000000: stub
+0254:fixme:avrt:AvSetMmThreadCharacteristicsW (L"Games",00007FFFFE8FD510): stub
+0254:fixme:avrt:AvSetMmThreadPriority (0000000012345678)->(2) stub
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+0254:fixme:system:NtUserDisplayConfigGetDeviceInfo Unimplemented packet type 11.
+WARNING: Failed to get SDR white level for adapterId: 0x00000000000003F4, id: 1
+   at: _get_sdr_white_level_for_hmonitor (platform/windows/display_server_windows.cpp:1821)
+PASS systems: 57 assertions
+02b0:fixme:thread:SetThreadIdealProcessorEx (000000000000019C 00007FC0DD8CFC2C 0000000000000000): stub
+Warning: SetThreadIdealProcessorEx failed
+02b0:fixme:thread:SetThreadIdealProcessorEx (00000000000001A0 00007FC0DD8CFC2C 0000000000000000): stub
+Warning: SetThreadIdealProcessorEx failed
+0254:fixme:powermgnt:PowerClearRequest (0000000000000108, 1): stub
+0254:fixme:powermgnt:PowerClearRequest (0000000000000108, 0): stub
+0254:fixme:shell:SHGetPropertyStoreForWindow (0000000000040058 0000000145C5D530 00007FFFFE8FF468) stub!
+0254:fixme:shell:window_prop_store_SetValue 00007FFFFF093FD0, {{9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3},5}, 00007FFFFE8FF470

@@ -1,0 +1,6 @@
+371a924940349222e12771ce0f97a23c94cf12176153c10f168eadce494bef16  La-Part-du-silence-1.1.0-Linux-x86_64.AppImage
+e46a5cd378d7b26d1a45438aef8f898bca8c2025410b83bb0c449eca86ae393e  La-Part-du-silence-1.1.0-Linux-x86_64.tar.gz
+86298d30572ab891bc238a12e20c9f2c103282c87ec5c735954af2ecb4994b45  La-Part-du-silence-1.1.0-Windows-Setup.exe
+d593ca8e307b626ef09bf40b09840d11310ed1c729071301645a725f6073b0be  La-Part-du-silence-1.1.0-Windows-x64.zip
+49deee7734a41d6054253a2171f73315f3ee49375677ef3c1d975dda190eadc2  La-Part-du-silence-1.1.0-macOS-universal.zip
+310b5d7b4a2e984d972f397cef5f26f434e6c05b697b8dc72151ceef8f3e03a1  La-Part-du-silence-1.1.0.mp4

@@ -43,3 +43,8 @@ Les volumes complets restent visibles au-delà de dix mètres. Les bureaux reço
 
 ## 15 • De la nef au Dépôt
 Forward+ donne 2,21 / 2,12 / 1,89 i/s sur le processeur du banc. Le film de 70 s passe de l’arche éclairée à la travée bleue entre 34 et 39 s. J’ai contrôlé ce travelling et le montage par planches, puis décodé la piste AAC après normalisation en deux passes. Mesures du fichier livré dans proofs/v11/media.txt, −16,2 LUFS et −1,6 dBTP.
+
+## 16 • Cinq distributions vérifiables
+Les préréglages 4.8 produisent les versions Linux, Windows et macOS universelle. Le premier test des icônes PE a repéré le remplacement du sceau par le thème NSIS. J’ai déclaré les deux icônes directement dans le thème et recommencé la construction, l’installation et la désinstallation. Les deux raccourcis apparaissent, puis disparaissent. Les 223 entrées de chacun des PCK Windows et macOS passent la vérification de contenu. Test du lanceur AppImage avec extraction automatique, 57/57 et 2/2.
+
+La matrice de recette couvre le projet et les exports Linux et Windows, avec et sans affichage. Les 12 couples suite et parcours aboutissent à 57/57 et 2/2. Les exécutions graphiques sous Wine conservent un avertissement de mesure du blanc SDR et des messages sur les affinités de fils. Le contrôle strict des journaux signale ces avertissements, même si les assertions passent.

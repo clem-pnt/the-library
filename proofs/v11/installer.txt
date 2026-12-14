@@ -1,0 +1,2 @@
+PASS silent installation, desktop and Start menu shortcuts, binary, PCK, notices
+PASS silent uninstall, files and shortcuts removed

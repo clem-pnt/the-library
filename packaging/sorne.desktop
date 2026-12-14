@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=La Part du silence
+Comment=Explorez les archives de Sorne
+Exec=Sorne.x86_64
+Icon=sorne
+Categories=Game;AdventureGame;
+Terminal=false
+X-AppImage-Version=1.1.0

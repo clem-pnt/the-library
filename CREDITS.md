@@ -11,3 +11,10 @@
 - Captures produites avec Godot Movie Maker. Encodage et mesures avec [FFmpeg](https://ffmpeg.org/legal.html). Ces outils de fabrication et les programmes de test Wine, Xvfb et Mesa ne sont pas inclus dans les distributions.
 
 Les licences des outils et composants ci-dessus restent celles de leurs auteurs. Ce document n’accorde aucune licence supplémentaire sur le jeu.
+
+## Édition 1.1.0
+
+- Textures de surface, plaques, pochoirs et cartons manuscrits générés par `tools/finish.py` et `tools/lettering.py`. Éclairage indirect par les volumes VoxelGI de Godot.
+- [Caveat](https://github.com/google/fonts/tree/main/ofl/caveat), The Caveat Project Authors, SIL OFL 1.1, licence dans `licenses/Caveat.txt`. Seules les inscriptions rasterisées sont embarquées dans le jeu.
+- Les notices de la voix synthétique française se trouvent dans `licenses/eSpeak-NG.txt` et `licenses/GPL-3.txt`.
+- Lanceur [AppImage de type 2](https://github.com/AppImage/type2-runtime) sous licence MIT, copie dans `licenses/AppImage.txt`. Installateur Windows généré avec [NSIS](https://nsis.sourceforge.io/License).

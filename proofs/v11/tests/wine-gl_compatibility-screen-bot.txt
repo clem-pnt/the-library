@@ -1,0 +1,47 @@
+02c0:fixme:win:DisableProcessWindowsGhosting : stub
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+02c0:fixme:powermgnt:PowerCreateRequest (00007FFFFE8FD080): stub
+02c0:fixme:powermgnt:PowerSetRequest (0000000000000104, 1): stub
+02c0:fixme:powermgnt:PowerSetRequest (0000000000000104, 0): stub
+02c0:fixme:shcore:SetCurrentProcessExplicitAppUserModelID L"Godot.LaPartDuSilence.1.1.0": stub
+02c0:fixme:dwmapi:DwmSetWindowAttribute (0000000000050074, 21, 00007FFFFE8FC390, 4) stub
+02c0:fixme:win:RegisterTouchWindow hwnd 0000000000050074, flags 0 stub!
+02c0:fixme:shell:SHGetPropertyStoreForWindow (0000000000050074 0000000145C5D530 00007FFFFE8FCFE0) stub!
+02c0:fixme:shell:window_prop_store_SetValue 00007FFFFF02F4B0, {{9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3},5}, 00007FFFFE8FD010
+02c0:fixme:setupapi:CM_Get_Device_Interface_List_SizeW 00007FFFFE8FCD20 00007FFFFE8FCD40 (null) 0x00000000: stub
+02c0:fixme:avrt:AvSetMmThreadCharacteristicsW (L"Games",00007FFFFE8FD510): stub
+02c0:fixme:avrt:AvSetMmThreadPriority (0000000012345678)->(2) stub
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+02c0:fixme:system:NtUserDisplayConfigGetDeviceInfo Unimplemented packet type 11.
+WARNING: Failed to get SDR white level for adapterId: 0x00000000000003F4, id: 1
+   at: _get_sdr_white_level_for_hmonitor (platform/windows/display_server_windows.cpp:1821)
+Title -> play 0
+0300:fixme:thread:SetThreadIdealProcessorEx (0000000000000190 00007F48313CFC2C 0000000000000000): stub
+Warning: SetThreadIdealProcessorEx failed
+0300:fixme:thread:SetThreadIdealProcessorEx (0000000000000198 00007F48313CFC2C 0000000000000000): stub
+Warning: SetThreadIdealProcessorEx failed
+  Les Prêts OK, 2 files
+  door 0 -> 1 at (-8.187653, 9.892015)
+  door 1 -> 0 at (8.168514, 9.892015)
+  door 0 -> 1 at (-8.187653, 9.892015)
+  capture 1 at (-5.543311, -1.266744) approaching 0
+  capture 1 at (-5.627061, -4.395481) approaching 2
+  Le Dépôt des eaux OK, 4 files
+  door 1 -> 2 at (-8.164698, 9.947911)
+  La Réserve des voix OK, 6 files
+  CREDITS — Les ayants droit
+Title -> play 1
+  Les Prêts OK, 2 files
+  door 0 -> 1 at (-8.187653, 9.892015)
+  capture 1 at (-5.890946, -1.53319) approaching 0
+  capture 1 at (-5.627061, -4.395481) approaching 2
+  Le Dépôt des eaux OK, 4 files
+  door 1 -> 2 at (-8.164698, 9.947911)
+  La Réserve des voix OK, 6 files
+  CREDITS — Le titulaire
+PASS both routes | 6653 physics ticks | 355 m | 4 captures
+02c0:fixme:powermgnt:PowerClearRequest (0000000000000104, 1): stub
+02c0:fixme:powermgnt:PowerClearRequest (0000000000000104, 0): stub
+02c0:fixme:shell:SHGetPropertyStoreForWindow (0000000000050074 0000000145C5D530 00007FFFFE8FF468) stub!
+02c0:fixme:shell:window_prop_store_SetValue 00007FFFFF04CD30, {{9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3},5}, 00007FFFFE8FF470

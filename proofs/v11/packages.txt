@@ -1,0 +1,7 @@
+PASS macOS plist, ICNS 16–1024, mode and Mach-O arm64 + x86_64, notices
+PASS Godot 4.8 PCK, directory, sizes and checksums for 223 files
+PASS Windows ZIP, identical to tested export, notices
+PASS PE x64, name and version, icons [16, 32, 48, 64, 128, 256]
+PASS Godot 4.8 PCK, directory, sizes and checksums for 223 files
+PASS PE x64, name and version, icons [16, 24, 32, 48, 64, 128, 256]
+PASS tar.gz, executable identical to tested export, notices
