@@ -1,0 +1,4 @@
+{
+ "gain": 1.0, "volume": 80, "look": 100, "fov": 70, "shadows": true, "bob": true, "subs": true, "grain": true, "full": false, "assist": false,
+ "keys": {"Avancer":87,"Reculer":83,"Gauche":65,"Droite":68,"Interagir":69,"Lampe":70,"Dossier":73,"Courir":4194325,"S’accroupir":4194326}
+}

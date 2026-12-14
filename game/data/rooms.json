@@ -1,11 +1,99 @@
 [
   {
-    "title":"Les Prêts", "number":"I", "carpet":"runner", "light":"ffb86f", "haze":"233838", "echo":0.4,
-    "shelves":[6,1,-4,-9], "tables":[3.5,-6.5],
-    "answer":"472","announcement":"Service des retours. Neuf foyers en attente.",
-    "files":[
-      ["Règlement des prêts","15 novembre 1994   /   Poste de nuit","Un prêt est échu depuis trente ans. Avant de le rendre, vérifiez les trois salles du fonds de Sorne.\n\nIci, chaque maison porte un chiffre. Classez les maisons par ordre alphabétique, puis tapez leurs chiffres dans cet ordre sur le pupitre, sous l’horloge.\n\nÀ la première fiche levée, le Blanc se met en marche. Tapis, lampe éteinte, profil bas. Gardez du bois entre lui et vous."],
-      ["Les maisons de la rive","15 novembre 1964   /   Fiche des clés","Verrière     —     2\nAulnes       —     4\nMôle           —     7\n\nLes camionnettes ont pris les gens avant l’aube. Pour obtenir une chambre en ville haute, chaque famille devait dire le nom de sa maison dans le micro.\n\nCe soir, l’eau passe au-dessus des toits. J’ai encore les clés.     J. V."]
+    "title": "Les Prêts",
+    "number": "I",
+    "carpet": "runner",
+    "light": "ffb86f",
+    "haze": "233838",
+    "echo": 0.4,
+    "shelves": [
+      6,
+      1,
+      -4,
+      -9
+    ],
+    "tables": [
+      3.5,
+      -6.5
+    ],
+    "answer": "472",
+    "announcement": "Service des retours. Neuf foyers en attente.",
+    "files": [
+      [
+        "Règlement des prêts",
+        "15 novembre 1994   /   Poste de nuit",
+        "Un prêt est échu depuis trente ans. Avant de le rendre, vérifiez les trois salles du fonds de Sorne.\n\nIci, chaque maison porte un chiffre. Classez les maisons par ordre alphabétique, puis tapez leurs chiffres dans cet ordre sur le pupitre, sous l’horloge.\n\nÀ la première fiche levée, le Blanc se met en marche. Tapis, lampe éteinte, profil bas. Gardez du bois entre lui et vous."
+      ],
+      [
+        "Les maisons de la rive",
+        "15 novembre 1964   /   Fiche des clés",
+        "Verrière     —     2\nAulnes       —     4\nMôle           —     7\n\nLes camionnettes ont pris les gens avant l’aube. Pour obtenir une chambre en ville haute, chaque famille devait dire le nom de sa maison dans le micro.\n\nCe soir, l’eau passe au-dessus des toits. J’ai encore les clés.     J. V."
+      ]
+    ]
+  },
+  {
+    "title": "Le Dépôt des eaux",
+    "number": "II",
+    "carpet": "blue",
+    "light": "79d8ec",
+    "haze": "162f3d",
+    "echo": 0.84,
+    "shelves": [
+      7,
+      2,
+      -3,
+      -8
+    ],
+    "tables": [
+      -5.5,
+      4.5
+    ],
+    "answer": "381",
+    "announcement": "Anomalie. Neuf voix sur la bande. Aucun logement attribué.",
+    "files": [
+      [
+        "Le relevé de crue",
+        "15 novembre 1964   /   Poste des eaux",
+        "06 h 00      Quai        —    secteur 1\n09 h 00      Pont        —    secteur 8\n11 h 00      Gare        —    secteur 3\n\nCe sont les heures où les rues ont disparu. Au Pont, j’ai dû monter sur le toit de l’autobus pour tenir le micro au sec. À la Gare, personne ne voulait lâcher la laisse du chien.     J. V."
+      ],
+      [
+        "Repêchage des bandes",
+        "16 novembre 1964   /   Archives sonores",
+        "Pour reconstituer la bobine, remontez le temps. Inscrivez les numéros de secteur, de la dernière rue submergée à la première.\n\nLa mairie a renvoyé la bande. Au montage, quelqu’un a remplacé les voix des familles sans bail par du silence. Pas de voix, pas de chambre. J’ai caché les chutes dans le dos des registres.     J. V."
+      ]
+    ]
+  },
+  {
+    "title": "La Réserve des voix",
+    "number": "III",
+    "carpet": "red",
+    "light": "fd734b",
+    "haze": "361e22",
+    "echo": 0.27,
+    "shelves": [
+      7.5,
+      3.8,
+      0,
+      -3.8,
+      -7.6
+    ],
+    "tables": [
+      1.9,
+      -5.7
+    ],
+    "answer": "000",
+    "announcement": "Lecteur zéro zéro zéro. Vous êtes en retard de trente ans.",
+    "files": [
+      [
+        "Le bordereau de radiation",
+        "20 novembre 1964   /   Ville haute",
+        "Familles enregistrées sur les chutes       9\nVoix par famille                                           1\nVoix rayées de la liste officielle                 9\n\nJ’ai recollé les neuf voix bout à bout. Pour les sauver du Blanc, j’ai déclaré cette bande comme un seul lecteur et je lui ai prêté sa propre fiche. Prêt perpétuel.     J. V."
+      ],
+      [
+        "À celui qui me lira",
+        "14 novembre 1994   /   Dernière permanence",
+        "Demain la machine rappellera tous les prêts. Pour ouvrir le registre, inscris le nombre de voix qui restent sur la liste officielle après radiation. Trois chiffres, même pour rien.\n\nSi tu te souviens à la fois du toit de l’autobus et de la laisse du chien, ne cherche pas lequel des deux souvenirs est le tien. Tous les deux le sont.     Jeanne Varet"
+      ]
     ]
   }
 ]

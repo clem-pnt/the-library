@@ -4,3 +4,6 @@ Dépôt initial vide. Debian 13, 4 cœurs de quota, 32 Gio, 60 Gio libres, aucun
 
 ## 02 • Tranche verticale
 Prêts construits dans Blender et instanciés sous Godot. Deux prises Movie Maker en rendu logiciel. Le premier montage a révélé du texte miroir et des fiches brûlées. Faces arrière retirées, exposition reprise, texture de fiche indépendante de la lampe, ombres de contact, poussière et étalonnage ajoutés. Revue du second montage de 14,3 s (voir proofs/prets.jpg), crête –4,3 dBFS, sortie audio propre après arrêt explicite. La prise met en scène lecture, Blanc et déverrouillage, avec déplacements dirigés et solution injectée pour la caméra. Le test de parcours réel reste à faire. Prochaine étape : deux autres salles, menus et fins.
+
+## 03 • Fonds municipal
+Trois salles jouables. Le Dépôt conserve les marques de crue et des caisses qui dévient le parcours. La Réserve possède ses magnétophones et ses fiches suspendues. Six pièces, trois annonces, deux issues. Intégration du titre, du calibrage, de l’inspection 3D, des commandes manette, des réglages et des sauvegardes. Prochaine étape : traversées par agent, tests d’états et revue des trois salles.

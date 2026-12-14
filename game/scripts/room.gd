@@ -185,6 +185,7 @@ func build(data,i):
   for k in 4:
    var paper = box("paper",p+Vector3(.61,1.081+.008*k,.07),Vector3(.32,.006,.42))
    paper.rotation.y = k*.21
+ dress()
  make_grid()
  make_white()
  atmosphere()
@@ -290,3 +291,27 @@ func atmosphere():
  dust.initial_velocity_min = .02
  dust.initial_velocity_max = .09
  add_child(dust)
+
+func dress():
+ if zone==1:
+  for p in [Vector2(-1.5,5.75),Vector2(.94,.45),Vector2(-1.5,-4.7),Vector2(6.76,-5.7),Vector2(-6.8,4.4)]:
+   part("Crate",Vector3(p.x,0,p.y))
+   block(p.x,p.y,1.5,1.04)
+   if p.x<0:part("Crate",Vector3(p.x,.913,p.y),.04)
+  for s in [-1,1]:
+   box("gold",Vector3(s*7.71,2.4,0),Vector3(.028,.057,23.98))
+   for z in [4.6,-5.5]:
+    plaque("CRUE    —    1964",Vector3(7.68*s,2.7,z),-s*PI/2,.003)
+ elif zone==2:
+  for s in [-1,1]:
+   for z in [5.65,-1.9,-9.6]:
+    var x = 4.1*s
+    part("Reel",Vector3(x,0,z),-s*PI/2)
+    block(x,z,.85,1.49)
+    light(Vector3(x-s*.58,1.45,z),Color("ff361b"),.34,2)
+   for z in [6.4,1.1,-3.3,-8.8]:
+    var rope = box("dark",Vector3(1.95*s,3.3,z),Vector3(.038,1.9,.05))
+    rope.rotation.z = .11*s
+    var tag = part("File",Vector3(1.85*s,2.32,z))
+    tag.rotation.z = -.095*s
+    tag.rotation.y = z

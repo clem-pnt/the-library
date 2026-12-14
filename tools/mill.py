@@ -131,4 +131,29 @@ for i in range(3):
  box('paper',(i-1)*.177,.16,.227,.098,.116,.018)
 for i in range(9):turn('gold',(i-4)*.068,.26,.067,[(0,.015),(.039,.015),(.042,.027),(.061,.027),(.061,.001)],9)
 save('Machine')
+# Shipping crates with corner strapping and a paper docket
+box('oak',0,.44,0,1.42,.88,.94)
+for x in (-.58,.58):
+ box('dark',x,.45,0,.07,.91,.974)
+ for y in (.1,.8):
+  box('gold',x,y,0,.105,.093,.996)
+for y in (.05,.83):
+ box('oak',0,y,0,1.45,.094,1.0)
+box('paper',.15,.42,0,.46,.32,.96,'card')
+save('Crate')
+# Twin reel archive recorder
+box('dark',0,.86,0,1.42,1.72,.7)
+for x in [-.67,.67]:box('oak',x,.86,0,.11,1.74,.81)
+for y in [.18,.51,.84]:
+ box('stone',0,y,.371,1.21,.29,.034)
+ for j in range(7):
+  box('dark',(j-3)*.153,y,.41,.098,.16,.047)
+  box('light' if j==3 else 'gold',(j-3)*.153,y+.034,.45,.059,.042,.026)
+for x in [-.31,.31]:
+ for m,r,w,d in [('gold',.263,.028,.049),('leather',.07,.19,.018),('gold',.055,.038,.057)]:
+  start=len(vertices)
+  arch(m,1.36,.41,r,w,d,0,tau,28)
+  for j in range(start,len(vertices)):
+   a,b,c=vertices[j];vertices[j]=(a+x,b,c)
+save('Reel')
 bpy.ops.export_scene.gltf(filepath=os.path.abspath('game/art/joinery.glb'),export_format='GLB',export_yup=True,export_cameras=False,export_lights=False)

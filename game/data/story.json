@@ -1,0 +1,9 @@
+{
+ "intro":["Dernière permanence","Sorne, le 15 novembre 1994. Minuit.\n\nUn prêt échu depuis trente ans attend au service des retours. Retrouvez les deux fiches sous les lampes vertes, sur les côtés de chaque salle. Composez la cote au pupitre sous l’horloge.\n\nLe Blanc entend vos pas. Si les feuilles se lèvent, brisez sa ligne de vue, éteignez la lampe et accroupissez-vous."],
+ "reveal":["Le lecteur sans nom","Vous cherchez votre signature au bas de la fiche. À la place, neuf empreintes de pouce. Vous n’êtes jamais venu emprunter cette bande. Vous êtes la voix qui s’est formée entre ses neuf morceaux.\n\nPubliez les noms et la ville devra rouvrir les dossiers. Vous perdrez la voix qui dit « je ». Prolongez le prêt et vous resterez entier, seul à savoir qu’ils ont existé."],
+ "ends":[
+  ["Les ayants droit","Au matin, l’imprimante déverse neuf fiches dans le hall. Une femme qui attend l’ouverture reconnaît la maison des Aulnes. Elle soulève le volet des réclamations. Huit autres mains la rejoignent.\n\nNous essayons de dire notre nom. Nous en avons neuf.\n\nLe 12 janvier, la ville vote la révision des attributions."],
+  ["Le titulaire","Le tampon tombe. Encore trente ans. La bande recommence et, cette fois, vous reconnaissez votre voix dans le haut-parleur.\n\n« Service des retours. Neuf foyers en attente. »\n\nUn enfant pousse la porte de la bibliothèque. Vous voulez lui raconter le chien. Vous lui demandez sa carte."]
+ ],
+ "credits":["La Part du silence","Une fiction originale à Sorne, ville imaginaire.\nConception, écriture, réalisation et musique   /   Codex\n\nMoteur     Godot Engine 4.8     •     Modèles     Blender\nAutomate     eSpeak NG     •     Caractères     Liberation\n\nMerci d’avoir prêté votre voix.\nLicences et attributions dans CREDITS.md."]
+}
