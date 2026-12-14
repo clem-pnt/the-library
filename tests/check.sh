@@ -25,3 +25,6 @@ check_routes linux ./dist/Linux/Sorne.x86_64
 if [[ -n "${WINE64:-}" ]]; then
     check_routes wine "$WINE64" dist/Windows/Sorne.exe
 fi
+timeout 60 godot --headless --path game --fixed-fps 60 -s ../tests/input.gd -- --check-ui >proofs/input.txt 2>&1
+grep 'PASS input' proofs/input.txt
+if grep -Eq 'ERROR:|WARNING:|FAIL ' proofs/input.txt; then exit 1; fi

@@ -421,8 +421,8 @@ func _input(e):
  if not room or ui_lock or mode=="loading" or tour:return
  if e is InputEventMouseMotion:
   if mode=="walk":
-   yaw -= e.relative.x*.00002*options.look
-   pitch = clampf(pitch-e.relative.y*.00002*options.look,-1.44,1.44)
+   yaw -= e.screen_relative.x*.00002*options.look
+   pitch = clampf(pitch-e.screen_relative.y*.00002*options.look,-1.44,1.44)
   elif mode=="read" and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
    examine(e.relative*.01)
   elif mode!="bind":

@@ -1,0 +1,20 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK first boot
+OK title
+OK new game
+OK walk
+OK forward and decelerate
+OK column stops player
+OK strafe through stacks
+look 1.57079638671875 -0.18 forward (-0.983844, -0.17903, 0.0) target (-6.34, 1.29, 3.6)
+OK mouse targets green desk
+OK take and examine
+OK open inventory
+OK reread
+OK toggle lamp
+OK crouch
+OK pause
+OK save to disk
+OK load at entrance
+PASS input

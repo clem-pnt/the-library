@@ -13,3 +13,6 @@ Le bot franchit les deux dénouements sur la scène, 4 411 pas physiques et quat
 
 ## 05 • Éclairage et validation
 Occultation par le cœur des rayonnages, réponse des suspensions au passage du Blanc, brume locale intégrée sur le rayon de vue et calcul hors ligne d'un rebond diffus sur le sol. Saisie physique des chiffres sur AZERTY et six vérifications de boutons de manette supplémentaires. Exports sans avertissement. 37 assertions et les deux parcours passent sur sources et sur chaque distribution en mode sans affichage. 235 m et quatre captures sur le double parcours final. Mesures à 1 920 × 1 080 sur llvmpipe. Prochaine étape : vérification graphique, capture finale et emballage.
+
+## 06 • Entrées
+Le premier parcours d’événements clavier s’est arrêté sur une colonne. La recette vérifie maintenant le contact puis le contournement. L’essai a également mis en évidence une rotation dépendante de la mise à l’échelle de la fenêtre. La caméra lit désormais le déplacement physique à l’écran. Reprise des exports et de la recette. Les contrôles de saisie couvrent calibrage, menu, déplacement, visée, interaction, relecture, lampe, position basse, sauvegarde et reprise. Prochaine étape : vérifier les preuves finales et les archives.
