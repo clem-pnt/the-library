@@ -1,0 +1,41 @@
+[STREAM]
+codec_name=h264
+width=1280
+height=720
+duration=70.000000
+nb_frames=1680
+[/STREAM]
+[STREAM]
+codec_name=aac
+duration=70.000000
+nb_frames=3283
+[/STREAM]
+  Integrated loudness:
+    I:         -22.6 LUFS
+    Threshold: -32.9 LUFS
+
+  Loudness range:
+    LRA:        12.1 LU
+    Threshold: -42.8 LUFS
+    LRA low:   -29.1 LUFS
+    LRA high:  -17.0 LUFS
+
+  True peak:
+    Peak:       -3.2 dBFS
+Audio RMS and peak in dBFS by shot
+ 0– 5s  -31.7   -20.4
+ 5–11s  -26.8    -9.1
+11–16s  -25.7    -8.7
+16–20s  -26.5   -10.4
+20–24s  -28.1    -7.1
+24–29s  -25.1   -10.4
+29–34s  -18.8    -3.4
+34–39s  -29.7   -18.7
+39–44s  -25.1   -10.0
+44–48s  -28.9   -10.5
+48–53s  -26.3    -8.4
+53–57s  -25.5   -11.4
+57–61s  -26.7    -5.8
+61–65s  -20.4    -4.1
+65–70s  -26.9    -3.2
+Stereo difference RMS -38.0 dBFS

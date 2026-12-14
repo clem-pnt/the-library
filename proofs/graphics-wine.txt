@@ -1,0 +1,46 @@
+00c8:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+0024:fixme:win:DisableProcessWindowsGhosting : stub
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+0024:fixme:messaging:CreateDispatcherQueueController options.dwSize = 12, options.threadType = 2, options.apartmentType = 0, queue_controller 00000001463237A0 stub!
+ERROR: CreateDispatcherQueueController failed with error 0x80004001.
+   at: create_queue (platform/windows/winrt_utils.cpp:328)
+0024:fixme:powermgnt:PowerCreateRequest (00007FFFFE8FD080): stub
+0024:fixme:powermgnt:PowerSetRequest (0000000000000104, 1): stub
+0024:fixme:powermgnt:PowerSetRequest (0000000000000104, 0): stub
+0024:fixme:shcore:SetCurrentProcessExplicitAppUserModelID L"Godot.LaPartDuSilence.0": stub
+0024:fixme:dwmapi:DwmSetWindowAttribute (0000000000010074, 21, 00007FFFFE8FC390, 4) stub
+0024:fixme:win:RegisterTouchWindow hwnd 0000000000010074, flags 0 stub!
+0024:fixme:shell:SHGetPropertyStoreForWindow (0000000000010074 0000000145C5D530 00007FFFFE8FCFE0) stub!
+0024:fixme:shell:window_prop_store_SetValue 00007F0A6749F1A0, {{9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3},5}, 00007FFFFE8FD010
+0024:fixme:setupapi:CM_Get_Device_Interface_List_SizeW 00007FFFFE8FCD20 00007FFFFE8FCD40 (null) 0x00000000: stub
+0024:fixme:avrt:AvSetMmThreadCharacteristicsW (L"Games",00007FFFFE8FD510): stub
+0024:fixme:avrt:AvSetMmThreadPriority (0000000012345678)->(2) stub
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+0024:fixme:system:NtUserDisplayConfigGetDeviceInfo Unimplemented packet type 11.
+WARNING: Failed to get SDR white level for adapterId: 0x00000000000003F4, id: 0
+   at: _get_sdr_white_level_for_hmonitor (platform/windows/display_server_windows.cpp:1821)
+Title -> play 0
+015c:fixme:thread:SetThreadIdealProcessorEx (000000000000019C 00007F09F4DDFC2C 0000000000000000): stub
+Warning: SetThreadIdealProcessorEx failed
+015c:fixme:thread:SetThreadIdealProcessorEx (00000000000001A0 00007F09F4DDFC2C 0000000000000000): stub
+Warning: SetThreadIdealProcessorEx failed
+  Les Prêts OK, 2 files
+  capture 1 at (-6.752133, -3.055371) approaching 0
+  capture 1 at (-5.627061, -4.395481) approaching 2
+  Le Dépôt des eaux OK, 4 files
+  La Réserve des voix OK, 6 files
+  CREDITS — Les ayants droit
+Title -> play 1
+  Les Prêts OK, 2 files
+  capture 1 at (-6.752133, -3.055371) approaching 0
+  capture 1 at (-5.627061, -4.395481) approaching 2
+  Le Dépôt des eaux OK, 4 files
+  La Réserve des voix OK, 6 files
+  CREDITS — Le titulaire
+PASS both routes | 4281 physics ticks | 235 m | 4 captures
+0024:fixme:powermgnt:PowerClearRequest (0000000000000104, 1): stub
+0024:fixme:powermgnt:PowerClearRequest (0000000000000104, 0): stub
+0024:fixme:shell:SHGetPropertyStoreForWindow (0000000000010074 0000000145C5D530 00007FFFFE8FF468) stub!
+0024:fixme:shell:window_prop_store_SetValue 00007F0A67516320, {{9f4c2855-9f79-4b39-a8d0-e1d42de1d5f3},5}, 00007FFFFE8FF470

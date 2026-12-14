@@ -4,7 +4,9 @@ cd "$(dirname "$0")/.."
 for platform in Windows Linux; do
     folder="dist/$platform"
     mkdir -p "$folder/licenses"
-    cp README.md KNOWN_ISSUES.md CREDITS.md "$folder/"
+    cp README.md GDD.md TECH.md TEST_REPORT.md KNOWN_ISSUES.md CREDITS.md "$folder/"
+    mkdir -p "$folder/proofs"
+    cp proofs/*.jpg proofs/*.txt "$folder/proofs/"
     cp licenses/*.txt game/art/FONT_LICENSE.txt "$folder/licenses/"
     (cd "$folder" && zip -q -r -9 "../La-Part-du-silence-$platform.zip" .)
 done

@@ -16,3 +16,6 @@ Occultation par le cœur des rayonnages, réponse des suspensions au passage du 
 
 ## 06 • Entrées
 Le premier parcours d’événements clavier s’est arrêté sur une colonne. La recette vérifie maintenant le contact puis le contournement. L’essai a également mis en évidence une rotation dépendante de la mise à l’échelle de la fenêtre. La caméra lit désormais le déplacement physique à l’écran. Reprise des exports et de la recette. Les contrôles de saisie couvrent calibrage, menu, déplacement, visée, interaction, relecture, lampe, position basse, sauvegarde et reprise. Prochaine étape : vérifier les preuves finales et les archives.
+
+## 07 • Livraison
+Les deux programmes exportés ont parcouru les deux branches avec et sans affichage. Capture finale de 70 secondes en H.264 stéréo, contrôlée par décodage, planche de vues et mesures par plan. Mix relevé de 3 dB. Documentation, licences et preuves intégrées aux distributions. Les fichiers de diffusion sont reconstruits dans dist/ et restent hors Git. Les limites matérielles, le périmètre et les diagnostics externes figurent dans KNOWN_ISSUES.md.
