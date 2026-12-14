@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+BENCH Les Prêts (960, 540) | fps 2.21 | median 438.68 ms | p95 514.98 ms | calls 1914.0
+BENCH Le Dépôt des eaux (960, 540) | fps 2.12 | median 471.17 ms | p95 514.27 ms | calls 2810.0
+BENCH La Réserve des voix (960, 540) | fps 1.89 | median 524.08 ms | p95 589.58 ms | calls 2728.0

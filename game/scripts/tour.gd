@@ -39,12 +39,20 @@ func tick(dt):
   2:pose(Vector3(-.24,1.62,8-u*6),Vector3(-1+1.5*u,1.6,-7.3))
   3:pose(Vector3(-1.07-3.68*u,1.62,3.56),Vector3(-6.34,1.32,3.5))
   5:pose(Vector3(-.43,1.64,-5.7-3.02*u),Vector3(0,4.6-u*3.48,-10.65))
-  7:pose(Vector3(.31,1.57,10.5-u*4.4),Vector3(-1.4+u*1.1,1.17,-2))
+  7:
+   var x=4.05+u*8.3
+   if x>8.2:
+    x-=g.SPAN
+    if g.zone==0:
+     g.enter(1,Vector2(x,10))
+     g.ai.grace=12
+   pose(Vector3(x,1.56,10),Vector3(x+4,1.57,10-1.6*u*u))
   8:pose(Vector3(1.48+u*3.03,1.51,4.4),Vector3(6.34,1.18,4.5))
   11:pose(Vector3(0,1.62,9.7-4.1*u),Vector3(-3.1+3.1*u,2.21,-.5))
   12:pose(Vector3(1.2+.65*u,1.22,5.25+.58*u),Vector3(4.1,1.23,5.65))
   13:pose(Vector3(0,1.45,3.1+u*4.7),Vector3(0,1.39,-3))
- if idx in [2,3,5,8,11,13]:
+ g.distortion()
+ if idx in [2,3,5,7,8,11,13]:
   g.aim()
   g.hud.visible = idx in [2,3,5,8]
   g.elapsed = 20
@@ -65,6 +73,8 @@ func set_shot():
  g.mode = "walk"
  g.examined.visible = false
  g.elapsed = 20
+ g.get_viewport().disable_3d = scene in [1,6,10,14]
+ g.fx.material.set_shader_parameter("tear",Vector3.ZERO)
  match scene:
   0:
    g.start(0)
@@ -85,10 +95,15 @@ func set_shot():
    g.ai.active = false
    g.room.entity.visible = false
   7:
-   g.start(1)
+   g.solve(0)
+   g.pos=Vector2(4.05,10)
+   g.lit=false
+   g.mixer.play("creak")
    g.ai.grace = 12
    g.hud.visible = false
-  8:g.mixer.play("creak",-9,g.room.points[1])
+  8:
+   g.lit=true
+   g.mixer.play("creak",-9,g.room.points[1])
   9:
    g.mode = "code"
    g.code = ""

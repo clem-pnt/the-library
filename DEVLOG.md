@@ -40,3 +40,6 @@ Le vantail coulisse dans la paroi. Les deux appliques soulignent l’arche. Apr�
 
 ## 14 • Rayonnages continus et objets de travail
 Les volumes complets restent visibles au-delà de dix mètres. Les bureaux reçoivent livres, plumiers, poids et bandes selon leur usage. Nouvelle cuisson des trois volumes. Pas de saut de géométrie repéré dans details, les deux portes restent libres. 57/57, 2/2. Le plus bas relevé en Compatibilité à 960 × 540 est 9,43 i/s.
+
+## 15 • De la nef au Dépôt
+Forward+ donne 2,21 / 2,12 / 1,89 i/s sur le processeur du banc. Le film de 70 s passe de l’arche éclairée à la travée bleue entre 34 et 39 s. J’ai contrôlé ce travelling et le montage par planches, puis décodé la piste AAC après normalisation en deux passes. Mesures du fichier livré dans proofs/v11/media.txt, −16,2 LUFS et −1,6 dBTP.
